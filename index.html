@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia rápido de PHP</title>
+  <style>
+    :root {
+      --bg: #0b1f2a;
+      --card: #123647;
+      --accent: #43d6b3;
+      --yellow: #ffe477;
+      --text: #f5fbff;
+      --muted: #c4d6dc;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, var(--bg), #102b3c);
+      color: var(--text);
+      font: 16px/1.6 Arial, sans-serif;
+    }
+    header {
+      padding: 48px 20px;
+      text-align: center;
+      background: #071721;
+      border-bottom: 4px solid var(--accent);
+    }
+    h1 { margin: 0 0 8px; color: var(--yellow); }
+    h2 { color: var(--accent); margin-top: 0; }
+    h3 { color: var(--yellow); }
+    header p { margin: 0; color: var(--muted); }
+    main { width: min(1100px, 92%); margin: 28px auto; }
+    .memory {
+      padding: 18px 22px;
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      background: #1b3e4b;
+      margin-bottom: 24px;
+      text-align: center;
+      font-size: 1.15rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    section, details {
+      background: rgba(18, 54, 71, .96);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 22px #0003;
+    }
+    section { margin-bottom: 18px; }
+    details { margin-bottom: 12px; }
+    summary { cursor: pointer; color: var(--accent); font-weight: bold; }
+    code, pre {
+      font-family: Consolas, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 14px;
+      border-radius: 8px;
+      background: #071721;
+      color: #d7f8e9;
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      margin: 3px;
+      border-radius: 20px;
+      background: #256477;
+      color: white;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px; border-bottom: 1px solid #ffffff2b; text-align: left; }
+    th { color: var(--yellow); }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 15px;
+      background: var(--accent);
+      color: #06222a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.1); }
+    .answer { display: none; margin-top: 10px; color: var(--yellow); }
+    footer { padding: 30px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PHP: guia rápido de estudo</h1>
+    <p>Do formulário ao banco de dados</p>
+  </header>
+
+  <main>
+    <div class="memory">
+      <strong>Frase-chave:</strong>
+      Receber → Validar → Processar → Guardar → Exibir
+    </div>
+
+    <section>
+      <h2>Mapa geral</h2>
+      <span class="tag">Variáveis</span>
+      <span class="tag">Decisões</span>
+      <span class="tag">Repetições</span>
+      <span class="tag">Formulários</span>
+      <span class="tag">Validação</span>
+      <span class="tag">Upload</span>
+      <span class="tag">Sessões</span>
+      <span class="tag">CRUD</span>
+      <span class="tag">CSV</span>
+    </section>
+
+    <div class="grid">
+      <section>
+        <h2>1. PHP básico</h2>
+        <p>Variáveis começam com <code>$</code>. Constantes não mudam.</p>
+        <pre><code>$idade = 20;
+define("SITE", "Meu site");
+
+echo $idade;
+gettype($idade);
+var_dump($idade);</code></pre>
+        <p><strong>Tipos:</strong> integer, double, string e boolean.</p>
+        <p>
+          Nomes de variáveis diferenciam maiúsculas de minúsculas
+          (<code>$nome</code> e <code>$Nome</code> são diferentes), devem
+          começar com uma letra ou sublinhado depois do símbolo
+          <code>$</code> e podem conter letras, números e sublinhados.
+          O PHP também possui variáveis superglobais, como
+          <code>$_GET</code>, <code>$_POST</code> e <code>$_SESSION</code>.
+        </p>
+        <pre><code>const VERSAO = "1.0";
+define("SITE", "Meu site");</code></pre>
+      </section>
+
+      <section>
+        <h2>2. Decisões</h2>
+        <pre><code>if ($idade >= 18) {
+    echo "Maior";
+} else {
+    echo "Menor";
+}</code></pre>
+        <p><strong>Memorize:</strong> switch escolhe, case compara e break encerra.</p>
+        <table>
+          <tr><th>Operador</th><th>Função</th></tr>
+          <tr><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td><td>Operações aritméticas</td></tr>
+          <tr><td><code>%</code></td><td>Resto da divisão</td></tr>
+          <tr><td><code>==</code></td><td>Compara valores</td></tr>
+          <tr><td><code>===</code></td><td>Compara valores e tipos</td></tr>
+          <tr><td><code>!=</code></td><td>Verifica valores diferentes</td></tr>
+          <tr><td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td><td>Comparações relacionais</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>3. Repetições</h2>
+        <pre><code>for ($i = 0; $i <= 10; $i++) {
+    echo $i;
+}</code></pre>
+        <p>O <code>for</code> faz: inicializa → testa → executa → incrementa.</p>
+        <pre><code>foreach ($nomes as $nome) {
+    echo $nome;
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>4. Arrays e sorteios</h2>
+        <pre><code>$numeros = [];
+$numero = rand(1, 60);
+
+foreach ($numeros as $valor) {
+    echo $valor;
+}</code></pre>
+        <p><strong>Sem repetição:</strong> sortear → conferir → guardar → repetir.</p>
+        <p>
+          Arrays podem usar índices automáticos, que começam em zero, ou
+          índices definidos manualmente. Também podem armazenar valores de
+          tipos diferentes e receber novos elementos depois da declaração.
+        </p>
+        <pre><code>$automatico = ["Maria", "João"];
+$manual = [
+    "nome" =&gt; "Maria",
+    "idade" =&gt; 20
+];
+
+$automatico[] = "Ana";</code></pre>
+      </section>
+    </div>
+
+    <section>
+      <h2>PHP nos bastidores</h2>
+      <p>
+        O usuário não acessa diretamente o código PHP. Ele acessa uma página,
+        o servidor executa o PHP e devolve o resultado em HTML.
+      </p>
+      <pre><code>Usuário clica em "Meu perfil"
+        ↓
+Servidor recebe a solicitação
+        ↓
+PHP identifica o usuário e consulta o banco
+        ↓
+PHP gera HTML personalizado
+        ↓
+Navegador mostra o perfil</code></pre>
+      <p>
+        Por isso, PHP é o intermediário entre o navegador, as regras do sistema
+        e o banco de dados.
+      </p>
+      <pre><code>session_start();
+
+$nome = $_SESSION['usuario_nome'];
+echo "&lt;h1&gt;Olá, $nome!&lt;/h1&gt;";</code></pre>
+      <p>
+        Para Maria, o navegador receberá algo como
+        <code>&lt;h1&gt;Olá, Maria!&lt;/h1&gt;</code>. O usuário vê o HTML,
+        não o código PHP.
+      </p>
+      <div class="grid">
+        <div>
+          <h3>Código PHP</h3>
+          <pre><code>$nome = "Maria";
+echo "&lt;h1&gt;Olá, $nome!&lt;/h1&gt;";</code></pre>
+        </div>
+        <div>
+          <h3>HTML gerado</h3>
+          <pre><code>&lt;h1&gt;Olá, Maria!&lt;/h1&gt;</code></pre>
+        </div>
+      </div>
+      <div style="padding: 20px; border: 2px solid var(--yellow); border-radius: 10px; background: #f5fbff; color: #102b3c;">
+        <strong>Resultado visual no navegador:</strong>
+        <h1 style="color: #102b3c; margin: 8px 0 0;">Olá, Maria!</h1>
+      </div>
+    </section>
+
+    <section>
+      <h2>PHP, HTML e JavaScript</h2>
+      <table>
+        <tr><th>Tecnologia</th><th>Função principal</th></tr>
+        <tr><td>HTML</td><td>Estrutura e conteúdo da página</td></tr>
+        <tr><td>CSS</td><td>Aparência e layout</td></tr>
+        <tr><td>JavaScript</td><td>Interação no navegador</td></tr>
+        <tr><td>PHP</td><td>Regras no servidor e conexão com o banco</td></tr>
+      </table>
+      <p><strong>Memorização:</strong> HTML mostra, CSS enfeita, JavaScript interage e PHP processa.</p>
+    </section>
+
+    <section>
+      <h2>Exemplos: código e resultado visual</h2>
+      <p>O código fica nos bastidores; o usuário vê apenas o resultado processado.</p>
+
+      <details open>
+        <summary>Variável e echo</summary>
+        <p>Uma variável guarda um valor. O <code>echo</code> envia esse valor para a página.</p>
+        <pre><code>$idade = 20;
+echo "Idade: $idade anos";</code></pre>
+        <div style="padding: 12px; background: #f5fbff; color: #102b3c; border-radius: 8px;">
+          Idade: 20 anos
+        </div>
+      </details>
+
+      <details>
+        <summary>Decisão com if</summary>
+        <p>O <code>if</code> verifica uma condição e executa o código somente quando ela é verdadeira.</p>
+        <pre><code>$idade = 20;
+if ($idade >= 18) {
+    echo "Acesso permitido";
+}</code></pre>
+        <div style="padding: 12px; background: #f5fbff; color: #102b3c; border-radius: 8px;">
+          Acesso permitido
+        </div>
+      </details>
+
+      <details>
+        <summary>Repetição com for</summary>
+        <p>O <code>for</code> repete uma ação usando um contador, evitando escrever o mesmo código várias vezes.</p>
+        <pre><code>for ($i = 1; $i <= 3; $i++) {
+    echo "Item $i&lt;br&gt;";
+}</code></pre>
+        <div style="padding: 12px; background: #f5fbff; color: #102b3c; border-radius: 8px;">
+          Item 1<br>Item 2<br>Item 3
+        </div>
+      </details>
+
+      <details>
+        <summary>Formulário e resposta</summary>
+        <p>O formulário coleta dados; o PHP recebe esses dados, processa-os e cria uma resposta personalizada.</p>
+        <pre><code>$nome = "Maria";
+echo "Bem-vinda, $nome!";</code></pre>
+        <div style="padding: 12px; background: #f5fbff; color: #102b3c; border-radius: 8px;">
+          Bem-vinda, Maria!
+        </div>
+      </details>
+
+      <details>
+        <summary>Sessão e perfil personalizado</summary>
+        <p>A sessão identifica o usuário entre páginas e permite mostrar informações específicas de seu perfil.</p>
+        <pre><code>$_SESSION['usuario'] = "Maria";
+echo "Perfil de " . $_SESSION['usuario'];</code></pre>
+        <div style="padding: 12px; background: #f5fbff; color: #102b3c; border-radius: 8px;">
+          Perfil de Maria
+        </div>
+      </details>
+
+      <details>
+        <summary>Consulta ao banco de dados</summary>
+        <p>O comando <code>SELECT</code> lê registros armazenados no banco para exibi-los no sistema.</p>
+        <pre><code>SELECT nome, email FROM usuarios;</code></pre>
+        <div style="padding: 12px; background: #f5fbff; color: #102b3c; border-radius: 8px;">
+          Nome: Maria — E-mail: maria@email.com
+        </div>
+      </details>
+
+      <details>
+        <summary>Validação de e-mail</summary>
+        <p>A validação confere se o dado tem formato correto antes de ser aceito ou armazenado.</p>
+        <pre><code>if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo "E-mail válido";
+}</code></pre>
+        <div style="padding: 12px; background: #f5fbff; color: #102b3c; border-radius: 8px;">
+          E-mail válido
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2>5. Formulários e validação</h2>
+      <table>
+        <tr><th>Recurso</th><th>Uso</th></tr>
+        <tr><td><code>$_GET</code></td><td>Recebe dados visíveis na URL</td></tr>
+        <tr><td><code>$_POST</code></td><td>Recebe dados enviados no corpo</td></tr>
+        <tr><td><code>filter_var</code></td><td>Confere se os dados são válidos</td></tr>
+      </table>
+      <pre><code>$email = $_POST['email'] ?? '';
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo "E-mail inválido";
+}</code></pre>
+      <p><strong>Regra:</strong> nunca confie diretamente no que o usuário digitou.</p>
+      <p>
+        <code>isset</code> verifica se uma variável ou campo existe e não é
+        <code>null</code>; <code>empty</code> verifica se o valor está vazio;
+        <code>strip_tags</code> remove tags HTML e PHP; <code>is_numeric</code>
+        verifica se o valor é numérico; e
+        <code>filter_var($email, FILTER_VALIDATE_EMAIL)</code> valida o formato
+        de um endereço de e-mail.
+      </p>
+    </section>
+
+    <section>
+      <h2>Personalização de páginas</h2>
+      <p>
+        O PHP pode mostrar conteúdo diferente para cada pessoa usando sessão,
+        login e dados armazenados no banco.
+      </p>
+      <pre><code>if ($_SESSION['usuario_tipo'] === 'admin') {
+    echo "Painel administrativo";
+} else {
+    echo "Área do usuário";
+}</code></pre>
+      <p>
+        Essa é a ideia de páginas dinâmicas: a estrutura pode ser a mesma,
+        mas o conteúdo muda conforme o usuário e as informações disponíveis.
+      </p>
+    </section>
+
+    <section>
+      <h2>Herança em PHP</h2>
+      <p>
+        A herança permite que uma classe filha reutilize atributos e métodos
+        de uma classe pai. A palavra-chave <code>extends</code> estabelece
+        essa relação, e a classe filha também pode adicionar seus próprios
+        métodos e atributos.
+      </p>
+      <pre><code>class Usuario {
+    public function acessar() {
+        return "Acesso permitido";
+    }
+}
+
+class Administrador extends Usuario {
+    public function gerenciar() {
+        return "Painel administrativo";
+    }
+}</code></pre>
+    </section>
+
+    <div class="grid">
+      <section>
+        <h2>6. Upload</h2>
+        <pre><code>&lt;form method="POST"
+      enctype="multipart/form-data"&gt;</code></pre>
+        <pre><code>$arquivo = $_FILES['arquivo'];
+$tamanho = $arquivo['size'];
+$tipo = $arquivo['type'];
+$erro = $arquivo['error'];
+
+if ($tamanho > 80000) {
+    exit("Arquivo grande");
+}
+if ($tipo !== "application/pdf") {
+    exit("Tipo inválido");
+}</code></pre>
+        <p>
+          <code>size</code> informa o tamanho do arquivo em bytes,
+          <code>name</code> informa o nome original e <code>error</code>
+          informa o status do upload. O valor <code>UPLOAD_ERR_OK</code>
+          indica que o upload foi concluído sem erro. Valide tamanho e tipo
+          MIME, não apenas a extensão.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Sessões e login</h2>
+        <pre><code>session_start();
+$_SESSION['usuario'] = $nome;
+
+if (!isset($_SESSION['usuario'])) {
+    header("Location: index.php");
+    exit;
+}</code></pre>
+        <p>
+          <code>session_start()</code> inicia ou retoma a sessão e deve ser
+          chamado antes de acessar <code>$_SESSION</code>. Para remover os
+          dados, use <code>session_unset()</code>; para destruir a sessão,
+          use <code>session_destroy()</code>.
+        </p>
+        <p><strong>Memorize:</strong> iniciar → guardar → verificar → destruir.</p>
+      </section>
+    </div>
+
+    <section>
+      <h2>8. CRUD e banco de dados</h2>
+      <p>
+        Um <strong>banco de dados</strong> é um local organizado para guardar
+        informações, como usuários, livros ou produtos. O PHP conversa com
+        esse banco para salvar, consultar, alterar e excluir dados.
+      </p>
+      <table>
+        <tr><th>Letra</th><th>Significado</th><th>SQL</th></tr>
+        <tr><td>C</td><td>Create / Criar</td><td>INSERT</td></tr>
+        <tr><td>R</td><td>Read / Ler</td><td>SELECT</td></tr>
+        <tr><td>U</td><td>Update / Atualizar</td><td>UPDATE</td></tr>
+        <tr><td>D</td><td>Delete / Deletar</td><td>DELETE</td></tr>
+      </table>
+      <pre><code>SELECT * FROM livros;</code></pre>
+      <p>
+        Em um cadastro de usuários, o CRUD permite cadastrar Maria, consultar
+        seus dados, alterar seu e-mail e excluir seu registro.
+      </p>
+      <details>
+        <summary>Como o fetch exibe registros da consulta?</summary>
+        <p>
+          Depois de executar um <code>SELECT</code>, o método <code>fetch</code>
+          recupera um registro por vez e o entrega em forma de array. O
+          <code>while</code> pode repetir essa leitura até o fim do resultado,
+          montando as linhas de uma tabela HTML.
+        </p>
+        <pre><code>$resultado = $conexao-&gt;query("SELECT id, nome, email FROM usuarios");
+
+echo "&lt;table&gt;";
+echo "&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Nome&lt;/th&gt;&lt;th&gt;E-mail&lt;/th&gt;&lt;/tr&gt;";
+
+while ($usuario = $resultado-&gt;fetch(PDO::FETCH_ASSOC)) {
+    echo "&lt;tr&gt;";
+    echo "&lt;td&gt;{$usuario['id']}&lt;/td&gt;";
+    echo "&lt;td&gt;{$usuario['nome']}&lt;/td&gt;";
+    echo "&lt;td&gt;{$usuario['email']}&lt;/td&gt;";
+    echo "&lt;/tr&gt;";
+}
+
+echo "&lt;/table&gt;";</code></pre>
+        <p>
+          Nesse exemplo, cada chamada a <code>fetch(PDO::FETCH_ASSOC)</code>
+          retorna um array associativo, como
+          <code>['id' =&gt; 1, 'nome' =&gt; 'Maria', 'email' =&gt; 'maria@email.com']</code>.
+          Quando não existem mais registros, o <code>while</code> termina.
+        </p>
+      </details>
+      <div style="padding: 14px; border: 2px solid var(--yellow); border-radius: 10px;">
+        <strong>Resultado visual de uma tabela:</strong>
+        <table style="margin-top: 10px;">
+          <tr><th>ID</th><th>Nome</th><th>E-mail</th></tr>
+          <tr><td>1</td><td>Maria</td><td>maria@email.com</td></tr>
+          <tr><td>2</td><td>João</td><td>joao@email.com</td></tr>
+        </table>
+      </div>
+      <p><strong>Memorização:</strong> CRUD = Criar, Ler, Atualizar e Deletar.</p>
+    </section>
+
+    <section>
+      <h2>9. CSV no phpMyAdmin</h2>
+      <ol>
+        <li>Abra o banco e escolha a tabela.</li>
+        <li>Clique em <strong>Importar</strong>.</li>
+        <li>Selecione o CSV e configure o separador.</li>
+        <li>Informe que a primeira linha contém os nomes das colunas.</li>
+        <li>Execute e confirme com <code>SELECT * FROM tabela;</code>.</li>
+      </ol>
+      <p><strong>Memorize:</strong> escolher → configurar → importar → conferir.</p>
+    </section>
+
+    <section>
+      <h2>Operações com datas</h2>
+      <p>
+        Para imprimir todos os dias entre uma data inicial e uma data final,
+        use <code>DateTime</code> para representar as datas,
+        <code>DateInterval('P1D')</code> para definir o intervalo de um dia e
+        o método <code>add()</code> para avançar até a data final.
+      </p>
+      <pre><code>&lt;?php
+function imprimirDias(string $dataInicial, string $dataFinal): void
+{
+    $inicio = new DateTime($dataInicial);
+    $fim = new DateTime($dataFinal);
+    $umDia = new DateInterval('P1D');
+
+    while ($inicio &lt;= $fim) {
+        echo $inicio-&gt;format('d/m/Y') . "&lt;br&gt;";
+        $inicio-&gt;add($umDia);
+    }
+}
+
+imprimirDias('2024-01-01', '2024-01-05');
+?&gt;</code></pre>
+      <p>
+        A saída será: <code>01/01/2024</code>, <code>02/01/2024</code>,
+        <code>03/01/2024</code>, <code>04/01/2024</code> e
+        <code>05/01/2024</code>.
+      </p>
+      <h3>Escolhendo as datas em um formulário</h3>
+      <p>
+        Em um sistema real, o HTML coleta as datas e envia os valores para um
+        arquivo PHP, que executa a função. Este formulário deve ser usado em
+        um servidor PHP, como XAMPP ou WAMP.
+      </p>
+      <pre><code>&lt;form action="datas.php" method="post"&gt;
+    &lt;label&gt;Data inicial:&lt;/label&gt;
+    &lt;input type="date" name="data_inicial" required&gt;
+
+    &lt;label&gt;Data final:&lt;/label&gt;
+    &lt;input type="date" name="data_final" required&gt;
+
+    &lt;button type="submit"&gt;Mostrar datas&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <p>O arquivo <code>datas.php</code> pode receber os valores assim:</p>
+      <pre><code>&lt;?php
+$dataInicial = $_POST['data_inicial'];
+$dataFinal = $_POST['data_final'];
+
+imprimirDias($dataInicial, $dataFinal);
+?&gt;</code></pre>
+      <p>
+        O navegador envia as datas no formato <code>Y-m-d</code>, e a função
+        transforma cada uma para <code>d/m/Y</code> antes de exibir.
+      </p>
+      <div style="padding: 18px; border: 2px solid var(--accent); border-radius: 10px; background: #1b3e4b;">
+        <h3>Selecione Intervalo</h3>
+        <label for="data-teste-inicial">Data inicial:</label>
+        <input id="data-teste-inicial" type="date" lang="pt-BR">
+        <label for="data-teste-final">Data final:</label>
+        <input id="data-teste-final" type="date" lang="pt-BR">
+        <button type="button" onclick="mostrarIntervalo()">Mostrar intervalo</button>
+        <div id="resultado-intervalo" style="margin-top: 14px;"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Miniquiz</h2>
+      <details>
+        <summary>1. Qual superglobal recebe dados de um formulário POST?</summary>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer">$_POST</p>
+      </details>
+      <details>
+        <summary>2. O que significa CRUD?</summary>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer">Create, Read, Update e Delete.</p>
+      </details>
+      <details>
+        <summary>3. Por que validar dados?</summary>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer">Para impedir dados inválidos e reduzir riscos de segurança.</p>
+      </details>
+      <details>
+        <summary>4. Qual comando repete um bloco com contador?</summary>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer">for</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Quiz de revisão</h2>
+      <p>Selecione mentalmente a alternativa correta e clique em <strong>Mostrar resposta</strong> para conferir.</p>
+
+      <details>
+        <summary>1. Em um CRUD, qual alternativa explica corretamente a exibição de dados?</summary>
+        <ol type="a">
+          <li>O comando <code>include</code> não pode importar arquivos de conexão ao banco.</li>
+          <li>O comando <code>fetch</code> permite recuperar os dados de uma consulta SQL em forma de array para exibição.</li>
+          <li>Para acessar os dados do banco, não é necessário estabelecer conexão previamente.</li>
+          <li>No PHP, não é possível exibir registros de uma tabela em formato de tabela HTML.</li>
+          <li>O phpMyAdmin substitui a necessidade de exibir registros no sistema.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: b.</strong> O <code>fetch</code> recupera cada registro do resultado da consulta, geralmente como array, permitindo sua exibição em HTML.</p>
+      </details>
+
+      <details>
+        <summary>2. Sobre as estruturas condicionais do PHP, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>O operador <code>==</code> compara apenas valores, enquanto <code>===</code> compara valores e tipos de dados.</li>
+          <li>O operador <code>||</code> retorna verdadeiro apenas quando as duas condições são verdadeiras.</li>
+          <li>O operador <code>xor</code> retorna verdadeiro quando todas as condições são verdadeiras.</li>
+          <li>O comando <code>if</code> no PHP só pode ser utilizado com números inteiros.</li>
+          <li>O operador <code>!</code> significa “OU lógico”.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: a.</strong> <code>==</code> compara valores; <code>===</code> compara valores e também os tipos.</p>
+      </details>
+
+      <details>
+        <summary>3. Ao criar uma tabela no phpMyAdmin, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>A ferramenta não permite definir chaves primárias para os campos.</li>
+          <li>Não é possível visualizar o código SQL gerado após a criação de uma tabela.</li>
+          <li>É necessário informar o nome, a quantidade de colunas e os detalhes de cada campo, como tipo e tamanho.</li>
+          <li>O nome da base de dados é gerado automaticamente e não pode ser definido pelo usuário.</li>
+          <li>O phpMyAdmin serve apenas para consulta, não permitindo criação de estruturas.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: c.</strong> Ao criar uma tabela, o phpMyAdmin solicita o nome, a quantidade de colunas e as propriedades dos campos.</p>
+      </details>
+
+      <details>
+        <summary>4. Sobre o upload de arquivos com <code>$_FILES</code>, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>Não é possível validar o tamanho de arquivos no momento do upload.</li>
+          <li>A chave <code>$_FILES['arquivo']['size']</code> retorna o tamanho do arquivo em bytes.</li>
+          <li>O valor <code>UPLOAD_ERR_OK</code> indica erro de upload durante a transferência.</li>
+          <li>A chave <code>$_FILES['arquivo']['name']</code> retorna o nome temporário do arquivo.</li>
+          <li>O tipo MIME de um arquivo é definido pelo PHP e não pelo navegador.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: b.</strong> A chave <code>size</code> informa o tamanho do arquivo em bytes.</p>
+      </details>
+
+      <details>
+        <summary>5. Sobre arrays em PHP, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>Os arrays em PHP podem ter índices definidos automaticamente a partir de 0 ou manualmente pelo programador.</li>
+          <li>Arrays não podem receber novos elementos após a sua declaração.</li>
+          <li>Arrays só podem armazenar dados do mesmo tipo.</li>
+          <li>O PHP não permite o uso de índices manuais em arrays.</li>
+          <li>Para criar arrays em PHP, é obrigatório utilizar a palavra-chave <code>array()</code>.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: a.</strong> O PHP permite índices automáticos, iniciados em zero, e índices associativos definidos pelo programador.</p>
+      </details>
+
+      <details>
+        <summary>6. Sobre o tratamento de dados de formulários em PHP, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>A função <code>strip_tags</code> adiciona tags HTML em um campo de texto.</li>
+          <li>A função <code>filter_var</code> com <code>FILTER_VALIDATE_EMAIL</code> valida se o campo contém um e-mail válido.</li>
+          <li>O comando <code>empty</code> é utilizado para inicializar os valores de um formulário.</li>
+          <li>O comando <code>isset</code> verifica se o campo contém somente valores numéricos.</li>
+          <li>O uso de <code>is_numeric</code> transforma automaticamente um texto em número.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: b.</strong> <code>filter_var</code> com <code>FILTER_VALIDATE_EMAIL</code> verifica se o valor tem formato de e-mail válido.</p>
+      </details>
+
+      <details>
+        <summary>7. Sobre variáveis e constantes em PHP, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>As variáveis em PHP são precedidas por <code>$</code>, podem ter nomes case-sensitive e seguem regras específicas de nomenclatura.</li>
+          <li>O PHP não possui variáveis pré-definidas, chamadas de superglobais.</li>
+          <li>Para definir uma constante, é obrigatório usar apenas a palavra-chave <code>const</code>.</li>
+          <li>As variáveis em PHP exigem declaração de tipo fixo, como <code>int</code>, <code>string</code> ou <code>float</code>.</li>
+          <li>As constantes podem ter seus valores alterados durante a execução do programa.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: a.</strong> Variáveis usam <code>$</code>, diferenciam maiúsculas de minúsculas e seguem regras próprias de nomenclatura.</p>
+      </details>
+
+      <details>
+        <summary>8. Sobre herança em PHP, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>O PHP não suporta herança, apenas outras linguagens como Java.</li>
+          <li>Em PHP, a palavra-chave <code>extends</code> indica que uma classe herdará atributos e métodos de outra classe.</li>
+          <li>Para acessar atributos herdados é obrigatório utilizar a palavra-chave <code>super</code>.</li>
+          <li>Uma classe filha nunca pode adicionar novos métodos além dos herdados.</li>
+          <li>A herança em PHP não permite a reutilização de código entre classes.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: b.</strong> <code>extends</code> define a herança entre uma classe filha e uma classe pai.</p>
+      </details>
+
+      <details>
+        <summary>9. Sobre sessões em PHP, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>As sessões não podem ser utilizadas para controle de perfis de acesso.</li>
+          <li>O PHP não permite o uso de sessões, apenas cookies.</li>
+          <li>A função <code>session_start()</code> é necessária para iniciar o uso de variáveis de sessão no PHP.</li>
+          <li>O comando <code>session_unset()</code> encerra a sessão completamente.</li>
+          <li>As variáveis de sessão ficam disponíveis permanentemente, mesmo após o usuário encerrar o navegador.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: c.</strong> <code>session_start()</code> inicia ou retoma a sessão antes do uso de <code>$_SESSION</code>.</p>
+      </details>
+
+      <details>
+        <summary>10. Considerando o uso dos operadores em PHP, qual alternativa está correta?</summary>
+        <ol type="a">
+          <li>O operador <code>==</code> retorna verdadeiro somente quando os valores e os tipos são idênticos.</li>
+          <li>O operador <code>&lt;=</code> só pode ser utilizado com números inteiros.</li>
+          <li>O operador <code>!=</code> significa “idêntico a”.</li>
+          <li>O operador <code>&gt;</code> retorna verdadeiro se o valor da esquerda for menor que o da direita.</li>
+          <li>O operador <code>%</code> em PHP retorna o resto de uma divisão entre dois números.</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: e.</strong> O operador <code>%</code> retorna o resto da divisão entre dois números.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    Estude em ciclos: leia, esconda os exemplos e tente escrevê-los de memória.
+  </footer>
+
+  <script>
+    function mostrar(botao) {
+      const resposta = botao.parentElement.querySelector('.answer');
+      resposta.style.display = resposta.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function mostrarIntervalo() {
+      const inicioTexto = document.getElementById('data-teste-inicial').value;
+      const fimTexto = document.getElementById('data-teste-final').value;
+      const resultado = document.getElementById('resultado-intervalo');
+
+      if (!inicioTexto || !fimTexto) {
+        resultado.textContent = 'Escolha as duas datas.';
+        return;
+      }
+
+      const inicio = new Date(inicioTexto + 'T00:00:00');
+      const fim = new Date(fimTexto + 'T00:00:00');
+
+      if (inicio > fim) {
+        resultado.textContent = 'A data inicial deve ser anterior ou igual à data final.';
+        return;
+      }
+
+      const datas = [];
+      const atual = new Date(inicio);
+
+      while (atual <= fim) {
+        datas.push(atual.toLocaleDateString('pt-BR'));
+        atual.setDate(atual.getDate() + 1);
+      }
+
+      resultado.innerHTML = '<strong>Datas do intervalo:</strong><br>' + datas.join('<br>');
+    }
+  </script>
+</body>
+</html>
