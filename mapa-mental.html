@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa mental: PHP, responsividade, BD e análise</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #141516;
+      --muted: #c4d6dc;
+      --yellow: #ffe477;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: var(--bg);
+      color: #fff;
+      font: 15px/1.5 Arial, sans-serif;
+    }
+    h1 { margin: 0 0 6px; text-align: center; color: var(--muted); }
+    .intro { margin: 0 0 32px; text-align: center; color: var(--muted); }
+    .intro a { color: var(--muted); }
+    .assunto { max-width: 1100px; margin: 0 auto 56px; }
+    .raiz {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 12px 26px;
+      border: 3px solid var(--tema);
+      border-radius: 999px;
+      background: #071721;
+      color: var(--tema);
+      font-size: 1.3rem;
+      font-weight: bold;
+      box-shadow: 0 0 16px var(--glow);
+      text-shadow: 0 0 10px var(--glow);
+      text-align: center;
+    }
+    .tronco {
+      width: 3px;
+      height: 26px;
+      margin: 0 auto;
+      background: var(--tema);
+      box-shadow: 0 0 8px var(--glow);
+    }
+    .ramos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .ramo {
+      padding: 14px 16px;
+      border-left: 5px solid var(--tema);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: 0 0 12px var(--glow), 0 8px 18px #0003;
+    }
+    .ramo h2 {
+      margin: 0 0 8px;
+      color: var(--tema);
+      font-size: 1.05rem;
+      text-shadow: 0 0 8px var(--glow);
+    }
+    .ramo ul { margin: 0; padding-left: 18px; }
+    .ramo li { margin-bottom: 3px; }
+    .tema-php { --tema: #4da3ff; --glow: #4da3ffaa; }
+    .tema-resp { --tema: #43d6b3; --glow: #43d6b3aa; }
+    .tema-bd { --tema: #ff7b00; --glow: #ff7b00aa; }
+    .tema-analise { --tema: #ff2bd6; --glow: #ff2bd6aa; }
+    footer { text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Mapa mental para revisão</h1>
+  <p class="intro">Palavras-chave de cada assunto. <a href="index.html">Voltar ao guia completo</a></p>
+
+  <div class="assunto tema-php">
+    <div class="raiz">PHP</div>
+    <div class="tronco"></div>
+    <div class="ramos">
+      <div class="ramo">
+        <h2>Conceito e fluxo</h2>
+        <ul>
+          <li>Server-side (PHP): roda no servidor</li>
+          <li>Client-side (HTML, CSS, JS): roda no navegador</li>
+          <li>Usuário → servidor executa PHP → HTML → navegador</li>
+          <li>Usuário vê o HTML, não o código PHP</li>
+          <li>PHP liga navegador, regras e banco</li>
+          <li>HTML mostra, CSS enfeita, JS interage, PHP processa</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Básico</h2>
+        <ul>
+          <li><code>echo</code> exibe conteúdo</li>
+          <li>Variáveis começam com <code>$</code></li>
+          <li>Tipos: string, integer, float, boolean, array</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Decisões e repetições</h2>
+        <ul>
+          <li><code>if</code> e <code>if/else</code></li>
+          <li><code>for</code>, <code>while</code></li>
+          <li><code>foreach</code> para arrays</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Arrays e funções</h2>
+        <ul>
+          <li>Array simples (índice automático, começa em 0) e associativo (chave =&gt; valor)</li>
+          <li><code>$arr[] = valor</code> adiciona elemento ao fim</li>
+          <li><code>function</code> reutilizável, com parâmetros e <code>return</code></li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Formulários e banco</h2>
+        <ul>
+          <li><code>$_GET</code>: dados na URL</li>
+          <li><code>$_POST</code>: dados ocultos, mais seguro</li>
+          <li>Nunca confie no que o usuário digitou</li>
+          <li>Validação: <code>filter_var</code>, <code>isset</code>, <code>empty</code>, <code>is_numeric</code></li>
+          <li>MySQL com <code>mysqli</code> ou PDO, usando <code>query()</code></li>
+          <li>CRUD: INSERT, SELECT, UPDATE, DELETE</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>POO</h2>
+        <ul>
+          <li>Classe → objeto (<code>new</code>)</li>
+          <li>Encapsulamento: <code>private</code>, acesso só pelos métodos da classe</li>
+          <li>Herança: <code>extends</code>, a classe filha reutiliza o pai</li>
+          <li>Polimorfismo: mesmo método, comportamento diferente</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Upload, sessão e CSV</h2>
+        <ul>
+          <li>Upload: <code>$_FILES</code>, valide tamanho e tipo MIME</li>
+          <li><code>session_start()</code> antes de <code>$_SESSION</code></li>
+          <li><code>session_unset()</code> limpa dados; <code>session_destroy()</code> destrói a sessão</li>
+          <li>CSV no phpMyAdmin: Importar → separador → 1ª linha = colunas</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Datas</h2>
+        <ul>
+          <li><code>DateTime</code> representa a data</li>
+          <li><code>DateInterval('P1D')</code> = intervalo de 1 dia</li>
+          <li><code>add()</code> avança; <code>format('d/m/Y')</code> exibe</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="assunto tema-resp">
+    <div class="raiz">Desenvolvimento responsivo</div>
+    <div class="tronco"></div>
+    <div class="ramos">
+      <div class="ramo">
+        <h2>Viewport</h2>
+        <ul>
+          <li>Meta tag <code>viewport</code> no <code>&lt;head&gt;</code>, obrigatória</li>
+          <li><code>width=device-width, initial-scale=1.0</code></li>
+          <li>Página se adapta a celular, tablet, notebook e desktop</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Layout flexível</h2>
+        <ul>
+          <li><code>width: 100%</code> e <code>max-width</code></li>
+          <li>Evitar largura fixa em px</li>
+          <li>Imagem: <code>max-width: 100%</code> e <code>height: auto</code></li>
+          <li>Imagem nunca passa da largura do container</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Media queries</h2>
+        <ul>
+          <li><code>@media (max-width: …)</code></li>
+          <li>Estilo muda conforme a largura da tela</li>
+          <li><code>max-width: 768px</code>: vale até 768px</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Breakpoints</h2>
+        <ul>
+          <li>Celular: até 576px</li>
+          <li>Tablet: 577px a 768px</li>
+          <li>Notebook: 769px a 992px</li>
+          <li>Desktop: acima de 992px</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Flexbox</h2>
+        <ul>
+          <li><code>display: flex</code></li>
+          <li><code>justify-content</code> (horizontal) e <code>align-items</code> (vertical)</li>
+          <li><code>flex-direction</code>, <code>flex-wrap</code></li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>CSS Grid</h2>
+        <ul>
+          <li><code>display: grid</code></li>
+          <li><code>grid-template-columns</code></li>
+          <li>Em telas pequenas: 1 coluna (<code>1fr</code>)</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Mobile First</h2>
+        <ul>
+          <li>Começa pelo celular</li>
+          <li>Usa <code>min-width</code> para telas maiores</li>
+          <li>Melhor desempenho e código organizado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="assunto tema-bd">
+    <div class="raiz">Banco de Dados</div>
+    <div class="tronco"></div>
+    <div class="ramos">
+      <div class="ramo">
+        <h2>Modelos</h2>
+        <ul>
+          <li>Ordem: conceitual → lógico → físico</li>
+          <li>Conceitual: quais dados existem e como se relacionam (MER)</li>
+          <li>Lógico: tabelas, chaves e domínios</li>
+          <li>Físico: tipos, índices e restrições no SGBD</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Entidades e relacionamentos</h2>
+        <ul>
+          <li>Entidade: Cliente, Pedido</li>
+          <li>Atributo: nome, CPF</li>
+          <li>Relacionamento 1:N: um cliente, vários pedidos</li>
+          <li>FK fica no lado "muitos" (PEDIDO)</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Chaves</h2>
+        <ul>
+          <li>PK: identifica cada linha; não repete nem fica vazia</li>
+          <li>FK: guarda a PK de outra tabela</li>
+          <li>Alternativa: outra coluna única, como CPF</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Normalização</h2>
+        <ul>
+          <li>Objetivo: evitar redundância e anomalias de inserção, atualização e exclusão</li>
+          <li>1FN: valores atômicos (separar Rua e Número)</li>
+          <li>2FN: sem dependência parcial (chave composta)</li>
+          <li>3FN: sem dependência transitiva (Cliente → Cidade → UF)</li>
+          <li>FNBC: todo determinante é chave candidata</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>SGBD</h2>
+        <ul>
+          <li>MySQL, Oracle, SQL Server</li>
+          <li>Administra os dados fisicamente</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>SQL</h2>
+        <ul>
+          <li>DDL: define a estrutura (CREATE, ALTER, DROP)</li>
+          <li>DML: manipula os dados (INSERT, SELECT, UPDATE, DELETE)</li>
+          <li>Integridade: dados corretos e consistentes entre si</li>
+          <li>Restrições: NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="assunto tema-analise">
+    <div class="raiz">Análise de negócios</div>
+    <div class="tronco"></div>
+    <div class="ramos">
+      <div class="ramo">
+        <h2>Conceito</h2>
+        <ul>
+          <li>Engenharia de requisitos: descobrir, analisar, documentar e validar</li>
+          <li>Acontece antes da modelagem e da programação</li>
+          <li>Erro nessa fase gera retrabalho e custo</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Levantamento</h2>
+        <ul>
+          <li>Entrevistas e reuniões</li>
+          <li>Questionários e observação</li>
+          <li>Análise de documentos</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Stakeholders</h2>
+        <ul>
+          <li>Todas as pessoas afetadas pelo sistema</li>
+          <li>Comprador: adquirir peças rápido</li>
+          <li>Vendedor: vender e escoar estoque</li>
+          <li>Entregador: trabalho flexível</li>
+          <li>Plataforma: sustentabilidade e auditoria</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Requisitos funcionais (RF)</h2>
+        <ul>
+          <li>O que o sistema faz</li>
+          <li>RF-04: buscar e filtrar por tipo, marca, cor, condição e preço</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Requisitos não funcionais (RNF)</h2>
+        <ul>
+          <li>Como o sistema se comporta (qualidade)</li>
+          <li>RNF-01: 95% das buscas em até 2 s, com 5.000 usuários</li>
+          <li>Precisa de critério mensurável: "rápido" só vale com número</li>
+        </ul>
+      </div>
+      <div class="ramo">
+        <h2>Do requisito ao banco</h2>
+        <ul>
+          <li>Substantivos viram entidades</li>
+          <li>Verbos viram relacionamentos</li>
+          <li>RNFs influenciam o banco e o sistema</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>Mapa mental para revisão rápida.</footer>
+</body>
+</html>

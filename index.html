@@ -86,6 +86,18 @@
       cursor: pointer;
     }
     button:hover { filter: brightness(1.1); }
+    .botao-mapa {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #06222a;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 0 12px #43d6b3aa;
+    }
+    .botao-mapa:hover { filter: brightness(1.1); }
     .answer { display: none; margin-top: 10px; color: var(--yellow); }
     .tema-php { --tema: #4da3ff; --glow: #4da3ffaa; }
     .tema-resp { --tema: #43d6b3; --glow: #43d6b3aa; }
@@ -106,6 +118,7 @@
   <header class="tema-php">
     <h1>PHP: guia rápido de estudo</h1>
     <p>Do formulário ao banco de dados</p>
+    <a class="botao-mapa" href="mapa-mental.html">Ver mapa mental</a>
   </header>
 
   <main>
