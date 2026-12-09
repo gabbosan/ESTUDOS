@@ -87,11 +87,23 @@
     }
     button:hover { filter: brightness(1.1); }
     .answer { display: none; margin-top: 10px; color: var(--yellow); }
+    .tema-php { --tema: #4da3ff; --glow: #4da3ffaa; }
+    .tema-resp { --tema: #43d6b3; --glow: #43d6b3aa; }
+    .tema-bd { --tema: #ff7b00; --glow: #ff7b00aa; }
+    .tema-analise { --tema: #ff2bd6; --glow: #ff2bd6aa; }
+    .tema-php, .tema-resp, .tema-bd, .tema-analise { box-shadow: 0 0 16px var(--glow), 0 8px 22px #0003; }
+    .tema-php h2, .tema-php h3 { color: var(--tema); }
+    .tema-php h2, .tema-resp h2, .tema-bd h2, .tema-bd h3, .tema-analise h2, .tema-analise h3 { text-shadow: 0 0 10px var(--glow); }
+    .tema-php, .tema-bd, .tema-analise { border-left: 6px solid var(--tema); }
+    .tema-bd h2, .tema-bd h3, .tema-bd th,
+    .tema-analise h2, .tema-analise h3, .tema-analise th { color: var(--tema); }
+    header.tema-php { border-left: 6px solid var(--tema); }
+    header.tema-php h1 { color: var(--tema); text-shadow: 0 0 10px var(--glow); }
     footer { padding: 30px; text-align: center; color: var(--muted); }
   </style>
 </head>
 <body>
-  <header>
+  <header class="tema-php">
     <h1>PHP: guia rápido de estudo</h1>
     <p>Do formulário ao banco de dados</p>
   </header>
@@ -102,7 +114,7 @@
       Receber → Validar → Processar → Guardar → Exibir
     </div>
 
-    <section>
+    <section class="tema-php">
       <h2>Mapa geral</h2>
       <span class="tag">Variáveis</span>
       <span class="tag">Decisões</span>
@@ -113,86 +125,28 @@
       <span class="tag">Sessões</span>
       <span class="tag">CRUD</span>
       <span class="tag">CSV</span>
+      <span class="tag">Funções</span>
+      <span class="tag">POO</span>
+      <span class="tag">Responsividade</span>
+      <span class="tag">Banco de Dados</span>
+      <span class="tag">Análise de negócios</span>
     </section>
 
-    <div class="grid">
-      <section>
-        <h2>1. PHP básico</h2>
-        <p>Variáveis começam com <code>$</code>. Constantes não mudam.</p>
-        <pre><code>$idade = 20;
-define("SITE", "Meu site");
+    <section class="tema-php">
+      <h2>Por que PHP?</h2>
+      <p>
+        PHP (Hypertext Preprocessor) é uma linguagem interpretada, executada no
+        servidor e muito usada para desenvolvimento web.
+      </p>
+      <ul>
+        <li>Fácil aprendizado.</li>
+        <li>Gratuito e open source, com grande comunidade.</li>
+        <li>Compatível com diversos bancos de dados e muito usado com MySQL.</li>
+        <li>Funciona em Windows, Linux e Mac.</li>
+      </ul>
+    </section>
 
-echo $idade;
-gettype($idade);
-var_dump($idade);</code></pre>
-        <p><strong>Tipos:</strong> integer, double, string e boolean.</p>
-        <p>
-          Nomes de variáveis diferenciam maiúsculas de minúsculas
-          (<code>$nome</code> e <code>$Nome</code> são diferentes), devem
-          começar com uma letra ou sublinhado depois do símbolo
-          <code>$</code> e podem conter letras, números e sublinhados.
-          O PHP também possui variáveis superglobais, como
-          <code>$_GET</code>, <code>$_POST</code> e <code>$_SESSION</code>.
-        </p>
-        <pre><code>const VERSAO = "1.0";
-define("SITE", "Meu site");</code></pre>
-      </section>
-
-      <section>
-        <h2>2. Decisões</h2>
-        <pre><code>if ($idade >= 18) {
-    echo "Maior";
-} else {
-    echo "Menor";
-}</code></pre>
-        <p><strong>Memorize:</strong> switch escolhe, case compara e break encerra.</p>
-        <table>
-          <tr><th>Operador</th><th>Função</th></tr>
-          <tr><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td><td>Operações aritméticas</td></tr>
-          <tr><td><code>%</code></td><td>Resto da divisão</td></tr>
-          <tr><td><code>==</code></td><td>Compara valores</td></tr>
-          <tr><td><code>===</code></td><td>Compara valores e tipos</td></tr>
-          <tr><td><code>!=</code></td><td>Verifica valores diferentes</td></tr>
-          <tr><td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td><td>Comparações relacionais</td></tr>
-        </table>
-      </section>
-
-      <section>
-        <h2>3. Repetições</h2>
-        <pre><code>for ($i = 0; $i <= 10; $i++) {
-    echo $i;
-}</code></pre>
-        <p>O <code>for</code> faz: inicializa → testa → executa → incrementa.</p>
-        <pre><code>foreach ($nomes as $nome) {
-    echo $nome;
-}</code></pre>
-      </section>
-
-      <section>
-        <h2>4. Arrays e sorteios</h2>
-        <pre><code>$numeros = [];
-$numero = rand(1, 60);
-
-foreach ($numeros as $valor) {
-    echo $valor;
-}</code></pre>
-        <p><strong>Sem repetição:</strong> sortear → conferir → guardar → repetir.</p>
-        <p>
-          Arrays podem usar índices automáticos, que começam em zero, ou
-          índices definidos manualmente. Também podem armazenar valores de
-          tipos diferentes e receber novos elementos depois da declaração.
-        </p>
-        <pre><code>$automatico = ["Maria", "João"];
-$manual = [
-    "nome" =&gt; "Maria",
-    "idade" =&gt; 20
-];
-
-$automatico[] = "Ana";</code></pre>
-      </section>
-    </div>
-
-    <section>
+    <section class="tema-php">
       <h2>PHP nos bastidores</h2>
       <p>
         O usuário não acessa diretamente o código PHP. Ele acessa uma página,
@@ -237,7 +191,7 @@ echo "&lt;h1&gt;Olá, $nome!&lt;/h1&gt;";</code></pre>
       </div>
     </section>
 
-    <section>
+    <section class="tema-php">
       <h2>PHP, HTML e JavaScript</h2>
       <table>
         <tr><th>Tecnologia</th><th>Função principal</th></tr>
@@ -246,10 +200,117 @@ echo "&lt;h1&gt;Olá, $nome!&lt;/h1&gt;";</code></pre>
         <tr><td>JavaScript</td><td>Interação no navegador</td></tr>
         <tr><td>PHP</td><td>Regras no servidor e conexão com o banco</td></tr>
       </table>
+      <p>
+        <strong>Client-side:</strong> o código é executado no navegador do
+        usuário (HTML, CSS e JavaScript). <strong>Server-side:</strong> o código
+        é executado no servidor (PHP) antes de a página chegar ao navegador.
+      </p>
       <p><strong>Memorização:</strong> HTML mostra, CSS enfeita, JavaScript interage e PHP processa.</p>
     </section>
 
-    <section>
+    <div class="grid">
+      <section class="tema-php">
+        <h2>1. PHP básico</h2>
+        <p>
+          O código PHP fica entre <code>&lt;?php</code> e <code>?&gt;</code>.
+          Tudo que está fora dessas marcas é enviado como HTML.
+        </p>
+        <pre><code>&lt;?php
+echo "Olá Mundo!";
+?&gt;</code></pre>
+        <p><strong>Saída:</strong> Olá Mundo!</p>
+        <p>Variáveis começam com <code>$</code>. Constantes não mudam.</p>
+        <pre><code>$idade = 20;
+define("SITE", "Meu site");
+
+echo $idade;
+gettype($idade);
+var_dump($idade);</code></pre>
+        <p><strong>Tipos:</strong> integer, double (float), string, boolean e array.</p>
+        <p>
+          Nomes de variáveis diferenciam maiúsculas de minúsculas
+          (<code>$nome</code> e <code>$Nome</code> são diferentes), devem
+          começar com uma letra ou sublinhado depois do símbolo
+          <code>$</code> e podem conter letras, números e sublinhados.
+          O PHP também possui variáveis superglobais, como
+          <code>$_GET</code>, <code>$_POST</code> e <code>$_SESSION</code>.
+        </p>
+        <pre><code>const VERSAO = "1.0";
+define("SITE", "Meu site");</code></pre>
+      </section>
+
+      <section class="tema-php">
+        <h2>2. Decisões</h2>
+        <pre><code>if ($idade >= 18) {
+    echo "Maior";
+} else {
+    echo "Menor";
+}</code></pre>
+        <p><strong>Memorize:</strong> switch escolhe, case compara e break encerra.</p>
+        <table>
+          <tr><th>Operador</th><th>Função</th></tr>
+          <tr><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td><td>Operações aritméticas</td></tr>
+          <tr><td><code>%</code></td><td>Resto da divisão</td></tr>
+          <tr><td><code>==</code></td><td>Compara valores</td></tr>
+          <tr><td><code>===</code></td><td>Compara valores e tipos</td></tr>
+          <tr><td><code>!=</code></td><td>Verifica valores diferentes</td></tr>
+          <tr><td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td><td>Comparações relacionais</td></tr>
+        </table>
+      </section>
+
+      <section class="tema-php">
+        <h2>3. Repetições</h2>
+        <pre><code>for ($i = 0; $i &lt;= 10; $i++) {
+    echo $i;
+}</code></pre>
+        <p>O <code>for</code> faz: inicializa → testa → executa → incrementa.</p>
+        <pre><code>$i = 0;
+while ($i &lt; 5) {
+    echo $i;
+    $i++;
+}</code></pre>
+        <p>O <code>while</code> repete enquanto a condição for verdadeira.</p>
+        <pre><code>foreach ($nomes as $nome) {
+    echo $nome;
+}</code></pre>
+      </section>
+
+      <section class="tema-php">
+        <h2>4. Arrays e sorteios</h2>
+        <pre><code>$numeros = [];
+$numero = rand(1, 60);
+
+foreach ($numeros as $valor) {
+    echo $valor;
+}</code></pre>
+        <p><strong>Sem repetição:</strong> sortear → conferir → guardar → repetir.</p>
+        <p>
+          Arrays podem usar índices automáticos, que começam em zero, ou
+          índices definidos manualmente. Também podem armazenar valores de
+          tipos diferentes e receber novos elementos depois da declaração.
+        </p>
+        <pre><code>$automatico = ["Maria", "João"];
+$manual = [
+    "nome" =&gt; "Maria",
+    "idade" =&gt; 20
+];
+
+$automatico[] = "Ana";</code></pre>
+      </section>
+
+      <section class="tema-php">
+        <h2>Funções</h2>
+        <p>Função é um bloco de código reutilizável que pode receber parâmetros e devolver um valor com <code>return</code>.</p>
+        <pre><code>function soma($a, $b) {
+    return $a + $b;
+}
+
+echo soma(5, 3);</code></pre>
+        <p><strong>Saída:</strong> 8</p>
+      </section>
+    </div>
+
+    <section class="tema-php">
       <h2>Exemplos: código e resultado visual</h2>
       <p>O código fica nos bastidores; o usuário vê apenas o resultado processado.</p>
 
@@ -278,7 +339,7 @@ if ($idade >= 18) {
       <details>
         <summary>Repetição com for</summary>
         <p>O <code>for</code> repete uma ação usando um contador, evitando escrever o mesmo código várias vezes.</p>
-        <pre><code>for ($i = 1; $i <= 3; $i++) {
+        <pre><code>for ($i = 1; $i &lt;= 3; $i++) {
     echo "Item $i&lt;br&gt;";
 }</code></pre>
         <div style="padding: 12px; background: #f5fbff; color: #102b3c; border-radius: 8px;">
@@ -327,7 +388,7 @@ echo "Perfil de " . $_SESSION['usuario'];</code></pre>
       </details>
     </section>
 
-    <section>
+    <section class="tema-php">
       <h2>5. Formulários e validação</h2>
       <table>
         <tr><th>Recurso</th><th>Uso</th></tr>
@@ -351,7 +412,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
       </p>
     </section>
 
-    <section>
+    <section class="tema-php">
       <h2>Personalização de páginas</h2>
       <p>
         O PHP pode mostrar conteúdo diferente para cada pessoa usando sessão,
@@ -368,8 +429,34 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
       </p>
     </section>
 
-    <section>
-      <h2>Herança em PHP</h2>
+    <section class="tema-php">
+      <h2>Programação orientada a objetos (POO)</h2>
+      <p>
+        Na POO, o código é organizado em <strong>classes</strong> (modelos) e
+        em <strong>objetos</strong> (instâncias criadas a partir delas).
+      </p>
+      <pre><code>class Pessoa {
+    public $nome;
+}
+
+$p = new Pessoa();
+$p-&gt;nome = "Ana";</code></pre>
+      <p>
+        <strong>Encapsulamento:</strong> atributos <code>private</code> só podem
+        ser acessados pelos métodos da própria classe.
+      </p>
+      <pre><code>class Conta {
+    private $saldo = 0;
+
+    public function depositar($valor) {
+        $this-&gt;saldo += $valor;
+    }
+
+    public function getSaldo() {
+        return $this-&gt;saldo;
+    }
+}</code></pre>
+      <h3>Herança</h3>
       <p>
         A herança permite que uma classe filha reutilize atributos e métodos
         de uma classe pai. A palavra-chave <code>extends</code> estabelece
@@ -387,10 +474,36 @@ class Administrador extends Usuario {
         return "Painel administrativo";
     }
 }</code></pre>
+      <h3>Polimorfismo</h3>
+      <p>
+        Classes diferentes podem responder ao mesmo método de maneiras
+        diferentes, desde que compartilhem a mesma origem.
+      </p>
+      <pre><code>class Animal {
+    public function emitirSom() {
+        return "Som genérico";
+    }
+}
+
+class Cachorro extends Animal {
+    public function emitirSom() {
+        return "Au au";
+    }
+}
+
+class Gato extends Animal {
+    public function emitirSom() {
+        return "Miau";
+    }
+}</code></pre>
+      <p>
+        <strong>Conceitos principais:</strong> classe, objeto, encapsulamento,
+        herança e polimorfismo.
+      </p>
     </section>
 
     <div class="grid">
-      <section>
+      <section class="tema-php">
         <h2>6. Upload</h2>
         <pre><code>&lt;form method="POST"
       enctype="multipart/form-data"&gt;</code></pre>
@@ -414,7 +527,7 @@ if ($tipo !== "application/pdf") {
         </p>
       </section>
 
-      <section>
+      <section class="tema-php">
         <h2>7. Sessões e login</h2>
         <pre><code>session_start();
 $_SESSION['usuario'] = $nome;
@@ -433,7 +546,7 @@ if (!isset($_SESSION['usuario'])) {
       </section>
     </div>
 
-    <section>
+    <section class="tema-php">
       <h2>8. CRUD e banco de dados</h2>
       <p>
         Um <strong>banco de dados</strong> é um local organizado para guardar
@@ -451,6 +564,27 @@ if (!isset($_SESSION['usuario'])) {
       <p>
         Em um cadastro de usuários, o CRUD permite cadastrar Maria, consultar
         seus dados, alterar seu e-mail e excluir seu registro.
+      </p>
+      <h3>Conexão com MySQL</h3>
+      <p>
+        Antes de qualquer operação, o PHP precisa se conectar ao banco. Você
+        pode usar <code>mysqli</code> ou <code>PDO</code>; os dois fazem o
+        mesmo trabalho.
+      </p>
+      <pre><code>// mysqli
+$conn = new mysqli("localhost", "root", "", "banco");
+
+// PDO
+$pdo = new PDO("mysql:host=localhost;dbname=banco", "root", "");</code></pre>
+      <p>Operações principais, executadas com <code>query()</code>:</p>
+      <pre><code>$conn-&gt;query("INSERT INTO usuarios (nome) VALUES ('Ana')");
+$conn-&gt;query("SELECT * FROM usuarios");
+$conn-&gt;query("UPDATE usuarios SET nome = 'Ana Maria' WHERE id = 1");
+$conn-&gt;query("DELETE FROM usuarios WHERE id = 1");</code></pre>
+      <p>
+        <strong>Atenção:</strong> nunca concatene dados enviados pelo usuário
+        diretamente no SQL. Use <em>prepared statements</em> para evitar
+        SQL Injection.
       </p>
       <details>
         <summary>Como o fetch exibe registros da consulta?</summary>
@@ -479,6 +613,8 @@ echo "&lt;/table&gt;";</code></pre>
           retorna um array associativo, como
           <code>['id' =&gt; 1, 'nome' =&gt; 'Maria', 'email' =&gt; 'maria@email.com']</code>.
           Quando não existem mais registros, o <code>while</code> termina.
+          No mysqli, o equivalente de <code>fetch(PDO::FETCH_ASSOC)</code> é
+          <code>fetch_assoc()</code>.
         </p>
       </details>
       <div style="padding: 14px; border: 2px solid var(--yellow); border-radius: 10px;">
@@ -492,7 +628,7 @@ echo "&lt;/table&gt;";</code></pre>
       <p><strong>Memorização:</strong> CRUD = Criar, Ler, Atualizar e Deletar.</p>
     </section>
 
-    <section>
+    <section class="tema-php">
       <h2>9. CSV no phpMyAdmin</h2>
       <ol>
         <li>Abra o banco e escolha a tabela.</li>
@@ -504,7 +640,119 @@ echo "&lt;/table&gt;";</code></pre>
       <p><strong>Memorize:</strong> escolher → configurar → importar → conferir.</p>
     </section>
 
-    <section>
+    <section class="tema-resp">
+      <h2>Desenvolvimento responsivo</h2>
+      <p>
+        Responsividade é a técnica que permite que um site se adapte
+        automaticamente a diferentes tamanhos de tela: celular, tablet,
+        notebook e desktop. O objetivo é oferecer a melhor experiência do
+        usuário em qualquer dispositivo.
+      </p>
+
+      <h3>Viewport</h3>
+      <p>
+        No <code>&lt;head&gt;</code> do HTML, a meta tag viewport permite que a
+        página se adapte à largura do dispositivo. Ela é obrigatória em sites
+        responsivos.
+      </p>
+      <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+
+      <h3>Layout flexível e imagens</h3>
+      <p>
+        Use medidas relativas e evite larguras fixas. A imagem nunca ultrapassa
+        o tamanho do container.
+      </p>
+      <pre><code>.container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}</code></pre>
+
+      <h3>Media queries</h3>
+      <p>Permitem aplicar estilos conforme o tamanho da tela.</p>
+      <pre><code>@media (max-width: 768px) {
+    body {
+        background: lightblue;
+    }
+}</code></pre>
+      <p>Significa: se a tela tiver até 768px, aplique esse estilo.</p>
+
+      <h3>Breakpoints comuns</h3>
+      <table>
+        <tr><th>Dispositivo</th><th>Largura</th></tr>
+        <tr><td>Celular</td><td>até 576px</td></tr>
+        <tr><td>Tablet</td><td>577px - 768px</td></tr>
+        <tr><td>Notebook</td><td>769px - 992px</td></tr>
+        <tr><td>Desktop</td><td>acima de 992px</td></tr>
+      </table>
+
+      <h3>Mobile First</h3>
+      <p>
+        Estratégia em que o desenvolvimento começa pelo celular. Os ajustes
+        para telas maiores usam <code>min-width</code>.
+      </p>
+      <pre><code>.menu {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    .menu {
+        font-size: 18px;
+    }
+}</code></pre>
+      <p>
+        <strong>Vantagens:</strong> melhor desempenho, melhor experiência em
+        dispositivos móveis e código mais organizado.
+      </p>
+
+      <h3>Flexbox</h3>
+      <p>
+        Facilita o alinhamento e a distribuição dos elementos. Propriedades
+        importantes: <code>justify-content</code>, <code>align-items</code>,
+        <code>flex-direction</code> e <code>flex-wrap</code>.
+      </p>
+      <pre><code>.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}</code></pre>
+      <div style="padding: 14px; border: 2px solid var(--yellow); border-radius: 10px;">
+        <strong>Resultado visual de Flexbox:</strong>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 100px; margin-top: 10px; border: 1px dashed var(--muted); border-radius: 8px;">
+          <span style="padding: 8px 14px; background: var(--accent); color: #0b1f2a; border-radius: 6px;">Item 1</span>
+          <span style="padding: 8px 14px; background: var(--accent); color: #0b1f2a; border-radius: 6px;">Item 2</span>
+          <span style="padding: 8px 14px; background: var(--accent); color: #0b1f2a; border-radius: 6px;">Item 3</span>
+        </div>
+      </div>
+
+      <h3>CSS Grid</h3>
+      <p>Sistema de grades para organizar elementos em linhas e colunas.</p>
+      <pre><code>.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+      <p>Em telas menores, as três colunas viram uma única coluna.</p>
+      <div style="padding: 14px; border: 2px solid var(--yellow); border-radius: 10px;">
+        <strong>Resultado visual de Grid (3 colunas):</strong>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px;">
+          <div style="padding: 14px; background: var(--accent); color: #0b1f2a; border-radius: 6px; text-align: center;">1</div>
+          <div style="padding: 14px; background: var(--accent); color: #0b1f2a; border-radius: 6px; text-align: center;">2</div>
+          <div style="padding: 14px; background: var(--accent); color: #0b1f2a; border-radius: 6px; text-align: center;">3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tema-php">
       <h2>Operações com datas</h2>
       <p>
         Para imprimir todos os dias entre uma data inicial e uma data final,
@@ -567,6 +815,219 @@ imprimirDias($dataInicial, $dataFinal);
         <p><button type="button" onclick="mostrarIntervalo()">Mostrar intervalo</button></p>
        <p> <div id="resultado-intervalo" style="margin-top: 14px;"></div></p>
       </div>
+    </section>
+
+    <section class="tema-bd">
+      <h2>Banco de Dados</h2>
+      <p>
+        Um banco de dados relacional organiza as informações em <strong>tabelas</strong>
+        ligadas entre si por chaves. Antes de criar o banco, o projeto passa por
+        três níveis de modelagem.
+      </p>
+
+      <h3>Modelos conceitual, lógico e físico</h3>
+      <table>
+        <thead>
+          <tr><th>Modelo</th><th>Pergunta que responde</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Conceitual</td><td>Quais dados existem e como se relacionam?</td><td>Diagrama entidade-relacionamento (MER), sem depender de tecnologia</td></tr>
+          <tr><td>Lógico</td><td>Como estruturar as tabelas no tipo de banco escolhido?</td><td>Tabelas, chaves e domínios para MySQL, Oracle ou SQL Server</td></tr>
+          <tr><td>Físico</td><td>Como implementar no SGBD?</td><td>Comandos SQL com tipos de dados, índices e restrições</td></tr>
+        </tbody>
+      </table>
+      <p>A ordem é conceitual → lógico → físico. Pular o modelo conceitual costuma deixar requisitos esquecidos.</p>
+
+      <h3>Entidades, atributos e relacionamentos</h3>
+      <ul>
+        <li><strong>Entidade:</strong> objeto do mundo real que será guardado, como <code>Cliente</code> ou <code>Pedido</code>.</li>
+        <li><strong>Atributo:</strong> dado de uma entidade, como nome ou CPF.</li>
+        <li><strong>Relacionamento:</strong> ligação entre entidades. Um cliente pode fazer vários pedidos (1:N), e cada pedido pertence a um cliente.</li>
+      </ul>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; padding: 18px; border: 2px solid var(--tema); border-radius: 10px; background: #1b3e4b;">
+        <div style="padding: 12px 18px; border: 2px solid var(--tema); border-radius: 8px;"><strong>CLIENTE</strong><br>cli_id (PK)<br>cli_nome</div>
+        <div style="color: var(--tema); font-weight: bold;">1 ——— N</div>
+        <div style="padding: 12px 18px; border: 2px solid var(--tema); border-radius: 8px;"><strong>PEDIDO</strong><br>ped_id (PK)<br>cli_id (FK)</div>
+      </div>
+
+      <h3>Chaves</h3>
+      <ul>
+        <li><strong>Chave primária (PK):</strong> identifica cada linha da tabela. Não pode repetir nem ficar vazia.</li>
+        <li><strong>Chave estrangeira (FK):</strong> guarda o valor da chave primária de outra tabela e implementa o relacionamento.</li>
+        <li><strong>Chave alternativa:</strong> outra coluna que também identifica a linha, como o CPF, mas que não foi escolhida como chave primária.</li>
+      </ul>
+      <pre><code>CREATE TABLE cliente (
+    cli_id INT PRIMARY KEY AUTO_INCREMENT,
+    cli_nome VARCHAR(50) NOT NULL,
+    cpf CHAR(11) UNIQUE
+);
+
+CREATE TABLE pedido (
+    ped_id INT PRIMARY KEY,
+    cli_id INT NOT NULL,
+    ped_qtd INT,
+    FOREIGN KEY (cli_id) REFERENCES cliente(cli_id)
+);</code></pre>
+      <p>
+        Na tabela <code>pedido</code>, a coluna <code>cli_id</code> é a chave estrangeira.
+        Como o relacionamento é 1:N, ela fica no lado "muitos", que é <code>PEDIDO</code>.
+      </p>
+
+      <h3>Normalização</h3>
+      <p>
+        A normalização elimina redundância e anomalias de inserção, atualização e exclusão.
+        Ela é aplicada em etapas, e cada forma normal corrige um tipo de problema.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Forma</th><th>Regra principal</th><th>Exemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1FN</td><td>Valores atômicos, sem grupos repetitivos e com uma chave que identifica cada linha.</td><td>Separar <em>Rua A, 123</em> em Rua e Número.</td></tr>
+          <tr><td>2FN</td><td>Estar na 1FN e não ter dependência parcial (campo que depende só de parte de uma chave composta).</td><td>Exemplo genérico, fora do desafio: em (pedido, produto), o nome do produto depende só do produto, então vai para a tabela PRODUTO.</td></tr>
+          <tr><td>3FN</td><td>Não ter dependência transitiva (campo não-chave que depende de outro campo não-chave).</td><td>Cliente → Cidade → UF: criar a tabela CIDADE.</td></tr>
+          <tr><td>FNBC</td><td>Todo determinante deve ser chave candidata.</td><td>A CNH determina o motorista e o veículo, então recebe UNIQUE.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        No desafio de logística, uma tabela única com pedidos, clientes, produtos e motoristas
+        repetidos foi decomposta em seis tabelas:
+        <span class="tag">CLIENTE</span> <span class="tag">MOTORISTA</span>
+        <span class="tag">CIDADE</span> <span class="tag">CATEGORIA</span>
+        <span class="tag">PRODUTO</span> <span class="tag">PEDIDO</span>
+      </p>
+
+      <h3>SGBD e SQL</h3>
+      <p>
+        O SGBD (sistema gerenciador de banco de dados), como MySQL, Oracle ou SQL Server,
+        administra fisicamente os dados. A SQL é a linguagem usada para criar e manipular o banco.
+      </p>
+      <ul>
+        <li><strong>DDL:</strong> define a estrutura, com <code>CREATE</code>, <code>ALTER</code> e <code>DROP</code>.</li>
+        <li><strong>DML:</strong> manipula os dados, com <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code> e <code>DELETE</code>.</li>
+        <li><strong>Integridade:</strong> os dados devem refletir a realidade e ser consistentes entre si. Restrições como <code>NOT NULL</code>, <code>UNIQUE</code>, <code>PRIMARY KEY</code> e <code>FOREIGN KEY</code> ajudam a garantir isso.</li>
+      </ul>
+    </section>
+
+    <section class="tema-analise">
+      <h2>Análise de negócios</h2>
+      <p>
+        A análise de negócios (engenharia de requisitos) descobre, analisa, documenta e valida
+        o que o sistema deve fazer. Ela acontece antes da modelagem do banco e da programação,
+        porque um erro nessa fase gera retrabalho e aumenta o custo do projeto.
+      </p>
+
+      <h3>Levantamento de requisitos</h3>
+      <p>
+        O levantamento usa entrevistas, reuniões, questionários, observação e análise de documentos.
+        Ele identifica os <strong>stakeholders</strong>, ou seja, todas as pessoas afetadas pelo sistema.
+        Exemplo de uma plataforma de peças automotivas:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Perfil</th><th>Interesse principal</th><th>Necessidades-chave</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Comprador (mecânico/oficina)</td><td>Adquirir peças rapidamente</td><td>Busca rápida, compra sem burocracia, acompanhamento da entrega</td></tr>
+          <tr><td>Vendedor</td><td>Vender peças e escoar estoque</td><td>Cadastro em lote, visibilidade dos produtos, recebimento garantido</td></tr>
+          <tr><td>Entregador</td><td>Trabalho flexível</td><td>Cadastro validado, escolha de horários e distâncias, avaliação justa</td></tr>
+          <tr><td>Plataforma (administração)</td><td>Sustentabilidade do negócio</td><td>Validação de documentos, retenção segura de valores, auditoria</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Requisitos funcionais e não funcionais</h3>
+      <table>
+        <thead>
+          <tr><th>Tipo</th><th>O que descreve</th><th>Exemplo do levantamento</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Funcional (RF)</td><td>O que o sistema deve fazer</td><td>RF-04: buscar e filtrar o catálogo por tipo de peça, marca, cor, condição e faixa de preço.</td></tr>
+          <tr><td>Não funcional (RNF)</td><td>Como o sistema deve se comportar (qualidade)</td><td>RNF-01: 95% das buscas respondidas em até 2 segundos, com 5.000 usuários simultâneos.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Um RNF precisa de um <strong>critério de aceitação mensurável</strong>, que possa ser testado.
+        Termos como "rápido" ou "seguro" só servem quando trazem um número ou uma regra.
+      </p>
+
+      <h3>Do requisito ao banco de dados</h3>
+      <ul>
+        <li>Os substantivos dos requisitos (cliente, pedido, produto, motorista) costumam virar <strong>entidades</strong>.</li>
+        <li>Os verbos que ligam essas entidades (comprar, entregar) costumam virar <strong>relacionamentos</strong>.</li>
+        <li>Os RNFs, como segurança, desempenho e integridade, influenciam a configuração do banco e do sistema.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>O que mais cai em prova</h2>
+      <ul>
+        <li>✅ O que é PHP e para que serve</li>
+        <li>✅ Diferença entre código client-side e server-side</li>
+        <li>✅ Variáveis e tipos de dados</li>
+        <li>✅ Estruturas condicionais (if/else)</li>
+        <li>✅ Loops (for, while, foreach)</li>
+        <li>✅ Funções</li>
+        <li>✅ Arrays</li>
+        <li>✅ GET x POST</li>
+        <li>✅ Conexão com banco de dados</li>
+        <li>✅ Conceitos básicos de POO</li>
+        <li>✅ O que é responsividade</li>
+        <li>✅ Media Queries</li>
+        <li>✅ Viewport</li>
+        <li>✅ Flexbox</li>
+        <li>✅ CSS Grid</li>
+        <li>✅ Mobile First</li>
+        <li>✅ Modelos conceitual, lógico e físico</li>
+        <li>✅ Entidades, atributos e relacionamentos (1:N)</li>
+        <li>✅ Chaves primária, estrangeira e alternativa</li>
+        <li>✅ Normalização: 1FN, 2FN, 3FN e FNBC</li>
+        <li>✅ SQL: CREATE TABLE e tipos de dados</li>
+        <li>✅ Levantamento de requisitos e stakeholders</li>
+        <li>✅ Requisitos funcionais x não funcionais</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Cola rápida (5 minutos antes da prova)</h2>
+      <h3>PHP</h3>
+      <ul>
+        <li>Executa no servidor.</li>
+        <li>Variáveis → <code>$nome</code>.</li>
+        <li><code>echo</code> exibe conteúdo.</li>
+        <li><code>if</code> = decisão.</li>
+        <li><code>for</code>, <code>while</code>, <code>foreach</code> = repetição.</li>
+        <li><code>$_GET</code> e <code>$_POST</code> recebem dados.</li>
+        <li>PHP + MySQL é muito usado.</li>
+        <li>POO = Classe → Objeto.</li>
+      </ul>
+      <h3>Responsividade</h3>
+      <ul>
+        <li>Adaptar o site a qualquer tela.</li>
+        <li><code>viewport</code> é obrigatório.</li>
+        <li><code>@media</code> altera estilos conforme a largura.</li>
+        <li>Flexbox alinha elementos.</li>
+        <li>Grid cria layouts.</li>
+        <li>Mobile First = fazer primeiro para celular.</li>
+      </ul>
+      <h3 style="color: #ff7b00; text-shadow: 0 0 10px #ff7b00aa;">Banco de Dados</h3>
+      <ul>
+        <li>Modelos: conceitual (MER) → lógico → físico (SQL).</li>
+        <li>Entidade = tabela; atributo = coluna; relacionamento 1:N.</li>
+        <li>PK identifica a linha; FK liga tabelas; chave alternativa também identifica.</li>
+        <li>Normalização: 1FN (valores atômicos), 2FN (sem dependência parcial), 3FN (sem dependência transitiva), FNBC (determinante = chave candidata).</li>
+        <li><code>CREATE TABLE</code> cria; <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code> e <code>DELETE</code> manipulam.</li>
+      </ul>
+      <h3 style="color: #ff2bd6; text-shadow: 0 0 10px #ff2bd6aa;">Análise de negócios</h3>
+      <ul>
+        <li>Levantamento: descobrir o que cada stakeholder precisa.</li>
+        <li>RF = o que o sistema faz. RNF = como faz (qualidade).</li>
+        <li>RNF precisa de critério mensurável e testável.</li>
+        <li>Substantivos viram entidades; verbos viram relacionamentos.</li>
+      </ul>
+      <p>
+        Se sua prova for objetiva, estudar essa folha cobre a maior parte
+        dos assuntos mais cobrados em PHP básico e desenvolvimento responsivo.
+      </p>
     </section>
 
     <section>
@@ -726,6 +1187,149 @@ imprimirDias($dataInicial, $dataFinal);
         <button onclick="mostrar(this)">Mostrar resposta</button>
         <p class="answer"><strong>Resposta: e.</strong> O operador <code>%</code> retorna o resto da divisão entre dois números.</p>
       </details>
+
+      <details>
+        <summary>11. Em uma função PHP, qual palavra-chave devolve um valor para quem chamou a função?</summary>
+        <ol type="a">
+          <li><code>echo</code></li>
+          <li><code>print</code></li>
+          <li><code>return</code></li>
+          <li><code>function</code></li>
+          <li><code>give</code></li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: c.</strong> <code>return</code> devolve um valor ao código que chamou a função.</p>
+      </details>
+
+      <details>
+        <summary>12. Qual estrutura repete um bloco de código enquanto uma condição for verdadeira?</summary>
+        <ol type="a">
+          <li><code>if</code></li>
+          <li><code>while</code></li>
+          <li><code>switch</code></li>
+          <li><code>break</code></li>
+          <li><code>echo</code></li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: b.</strong> O <code>while</code> executa o bloco enquanto a condição for verdadeira.</p>
+      </details>
+
+      <details>
+        <summary>13. Qual conceito de POO protege os atributos de uma classe contra alterações diretas de fora dela?</summary>
+        <ol type="a">
+          <li>Herança</li>
+          <li>Polimorfismo</li>
+          <li>Objeto</li>
+          <li>Encapsulamento</li>
+          <li>Instanciação</li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: d.</strong> O encapsulamento, feito com <code>private</code>, limita o acesso direto aos atributos.</p>
+      </details>
+
+      <details>
+        <summary>14. Qual media query aplica estilos quando a tela tem até 768px de largura?</summary>
+        <ol type="a">
+          <li><code>@media (min-width: 768px)</code></li>
+          <li><code>@media (max-width: 768px)</code></li>
+          <li><code>@media screen 768px</code></li>
+          <li><code>@media (width: 768)</code></li>
+          <li><code>@viewport 768px</code></li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: b.</strong> <code>max-width</code> aplica o estilo a telas com largura até o valor informado.</p>
+      </details>
+
+      <details>
+        <summary>15. Em CSS Grid, qual declaração faz os elementos ocuparem uma única coluna de largura total?</summary>
+        <ol type="a">
+          <li><code>display: flex;</code></li>
+          <li><code>justify-content: center;</code></li>
+          <li><code>flex-wrap: wrap;</code></li>
+          <li><code>grid-template-rows: 1fr;</code></li>
+          <li><code>grid-template-columns: 1fr;</code></li>
+        </ol>
+        <button onclick="mostrar(this)">Mostrar resposta</button>
+        <p class="answer"><strong>Resposta: e.</strong> <code>grid-template-columns: 1fr;</code> cria uma única coluna que ocupa toda a largura disponível.</p>
+      </details>
+
+              <details>
+                <summary>16. Qual modelo de banco de dados é independente da tecnologia escolhida?</summary>
+                <ol type="a">
+                  <li>Físico</li>
+                  <li>Lógico</li>
+                  <li>Conceitual</li>
+                  <li>SQL</li>
+                  <li>Normalizado</li>
+                </ol>
+                <button onclick="mostrar(this)">Mostrar resposta</button>
+                <p class="answer"><strong>Resposta: c.</strong> O modelo conceitual representa os dados sem considerar a implementação. O lógico depende do tipo de banco, e o físico usa SQL no SGBD.</p>
+              </details>
+
+              <details>
+                <summary>17. Em um relacionamento 1:N entre CLIENTE e PEDIDO, onde fica a chave estrangeira?</summary>
+                <ol type="a">
+                  <li>Na tabela CLIENTE, como chave primária.</li>
+                  <li>Na tabela PEDIDO, referenciando a chave primária de CLIENTE.</li>
+                  <li>Em nenhuma das tabelas.</li>
+                  <li>Em uma terceira tabela obrigatoriamente.</li>
+                  <li>Na chave primária da tabela PEDIDO, sem referência.</li>
+                </ol>
+                <button onclick="mostrar(this)">Mostrar resposta</button>
+                <p class="answer"><strong>Resposta: b.</strong> A chave estrangeira fica do lado "muitos" (PEDIDO) e aponta para a chave primária de CLIENTE.</p>
+              </details>
+
+              <details>
+                <summary>18. Qual forma normal elimina dependências transitivas?</summary>
+                <ol type="a">
+                  <li>1FN</li>
+                  <li>2FN</li>
+                  <li>3FN</li>
+                  <li>Apenas a FNBC</li>
+                  <li>Nenhuma delas</li>
+                </ol>
+                <button onclick="mostrar(this)">Mostrar resposta</button>
+                <p class="answer"><strong>Resposta: c.</strong> Na 3FN, um campo não-chave que depende de outro campo não-chave é movido para uma nova tabela, como a CIDADE no desafio de logística.</p>
+              </details>
+
+              <details>
+                <summary>19. Por que a CNH recebeu UNIQUE na tabela MOTORISTA do desafio?</summary>
+                <ol type="a">
+                  <li>Porque a CNH é um campo de texto.</li>
+                  <li>Porque a CNH determina o nome e o veículo do motorista, então é chave candidata (FNBC).</li>
+                  <li>Porque a CNH é a chave estrangeira da tabela PEDIDO.</li>
+                  <li>Porque a CNH não pode ser preenchida.</li>
+                  <li>Porque a CNH muda com frequência.</li>
+                </ol>
+                <button onclick="mostrar(this)">Mostrar resposta</button>
+                <p class="answer"><strong>Resposta: b.</strong> Todo determinante precisa ser chave candidata na FNBC. Como a CNH é única por motorista, o UNIQUE garante isso.</p>
+              </details>
+
+              <details>
+                <summary>20. Qual é a diferença entre requisito funcional e requisito não funcional?</summary>
+                <ol type="a">
+                  <li>RF descreve a qualidade; RNF descreve as telas.</li>
+                  <li>Não há diferença entre eles.</li>
+                  <li>RNF é sempre escrito em SQL.</li>
+                  <li>RF só existe na fase de implementação.</li>
+                  <li>RF descreve o que o sistema faz; RNF descreve como ele se comporta, como desempenho e segurança.</li>
+                </ol>
+                <button onclick="mostrar(this)">Mostrar resposta</button>
+                <p class="answer"><strong>Resposta: e.</strong> Requisitos funcionais definem funções. Requisitos não funcionais definem qualidades, como desempenho, segurança e usabilidade.</p>
+              </details>
+
+              <details>
+                <summary>21. O que torna um requisito não funcional adequado para teste?</summary>
+                <ol type="a">
+                  <li>Ter critério de aceitação mensurável, como "95% das buscas em até 2 segundos".</li>
+                  <li>Usar palavras como "rápido" ou "bonito".</li>
+                  <li>Não ter justificativa.</li>
+                  <li>Ser escrito depois que o código estiver pronto.</li>
+                  <li>Descrever apenas a tela de login.</li>
+                </ol>
+                <button onclick="mostrar(this)">Mostrar resposta</button>
+                <p class="answer"><strong>Resposta: a.</strong> Um critério mensurável permite verificar, com um teste, se o requisito foi atendido.</p>
+              </details>
     </section>
   </main>
 
