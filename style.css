@@ -509,7 +509,7 @@ img { display: block; max-width: 100%; }
 
 .statement mark {
   background: none;
-  color: var(--green);
+  color: var(--magenta);
 }
 
 .about-grid mark {
@@ -517,7 +517,7 @@ img { display: block; max-width: 100%; }
   background: none;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: var(--green);
+  color: var(--magenta);
 }
 
 .about-grid {
