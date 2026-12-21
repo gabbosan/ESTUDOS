@@ -467,7 +467,7 @@ img { display: block; max-width: 100%; }
 .section-head { margin-bottom: clamp(2rem, 5vw, 4rem); }
 
 .section-label {
-  display: inline-block;
+  max-width: 100%;
   font-size: 0.8rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -521,7 +521,7 @@ img { display: block; max-width: 100%; }
 }
 
 .about-grid {
-  display: grid;
+  max-width: 100%;
   grid-template-columns: repeat(3, 1fr);
   gap: 2.5rem;
   border-top: 1px solid var(--line);
