@@ -1030,7 +1030,443 @@
         </div>
     </footer>
 	
-	
+	<main id="topo3">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <p class="hero-eyebrow reveal">Banco de Dados — Resumo de estudo</p>
+                <h1 class="hero-title" id="hero-title">
+                    <span class="line reveal">BANCO DE</span>
+                    <span class="line outline reveal" data-delay="1">DADOS</span>
+                    <span class="line reveal" data-delay="2">&amp; <em>MODELAGEM</em></span>
+                    <span class="line gradient reveal" data-delay="3">RELACIONAL</span>
+                </h1>
+                <div class="hero-foot">
+                    <p class="hero-desc reveal" data-delay="4">
+                        Conceitos essenciais para prova: <mark>SGBD</mark>, <mark>modelagem</mark>, <mark>chaves</mark>, <mark>normalização</mark> e <mark>SQL</mark>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MARQUEE ============ -->
+        <!-- ============ BANCO DE DADOS E SGBD ============ -->
+        <section class="section contact" id="manifesto" aria-labelledby="sistemas-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">01 — Fundamentos</span>
+                    <h2 class="section-title" id="sistemas-title">Banco de Dados e SGBD</h2>
+                </header>
+                <p class="statement reveal">
+                    <mark>Banco de dados</mark> é uma coleção organizada de informações. O <mark>SGBD</mark> é o software que a administra.
+                </p>
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Conceitos</h3>
+                        <ul>
+                            <li><mark>Banco de dados:</mark> dados organizados para serem encontrados e usados com facilidade.</li>
+                            <li><mark>SGBD:</mark> organiza os dados, controla acessos e protege o conteúdo.</li>
+                            <li><mark>Exemplos:</mark> MySQL, PostgreSQL, SQL Server e Oracle.</li>
+                        </ul><br>
+                    </div>
+                </div>
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Fluxo</h3>
+                        <p>Usuário → Aplicação → SGBD → Banco de dados.</p>
+                        <p><mark>Pegadinha:</mark> o usuário não acessa o banco diretamente.</p>
+                    </div>
+                </div>
+                <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Vantagens do SGBD</h3>
+                        <ul>
+                            <li><mark>Independência:</mark> a aplicação não lida com detalhes de armazenamento.</li>
+                            <li><mark>Segurança:</mark> controla quem visualiza cada informação.</li>
+                            <li><mark>Integridade:</mark> impede dados inválidos ou duplicados.</li>
+                            <li><mark>Concorrência:</mark> vários usuários acessam ao mesmo tempo.</li>
+                            <li><mark>Recuperação:</mark> restaura os dados após falhas.</li>
+                        </ul><br>
+                    </div>
+                </div>
+                <div class="about-grid">
+                    <div class="reveal" data-delay="3">
+                        <h3 class="mini-title">História</h3>
+                        <ul>
+                            <li><mark>1970:</mark> Edgar Codd (IBM) propõe o modelo relacional.</li>
+                            <li><mark>Modelo relacional:</mark> organiza os dados em tabelas.</li>
+                            <li><mark>SQL:</mark> linguagem padrão para criar e manipular bancos relacionais.</li>
+                        </ul><br>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MODELAGEM DE DADOS ============ -->
+        <section class="section contact" id="cosmos" aria-labelledby="requisitos-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">02 — Modelagem</span>
+                    <h2 class="section-title" id="requisitos-title">Modelagem de Dados</h2>
+                </header>
+                <p class="statement reveal">
+                    Projeto em três níveis: <mark>entender → organizar → implementar</mark>.
+                </p>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">01 · Conceitual</h3>
+                        <p>Identifica os elementos do negócio. Independe de SGBD. Usa o MER/DER.</p>
+                  <br>  </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">02 · Lógico</h3>
+                        <p>Define tabelas, colunas e chaves, conforme o tipo de banco.</p>
+                   <br> </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="3">
+                        <h3 class="mini-title">03 · Físico</h3>
+                        <p>Implementa em SQL: tipos de dados, índices e tabelas reais.</p>
+                  <br>  </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="6">
+                        <p><mark>Macete:</mark> Conceitual → Lógico → Físico. Conceitual é o planejamento; físico é a implementação.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ENTIDADES, ATRIBUTOS E RELACIONAMENTOS ============ -->
+        <section class="section contact" id="upload" aria-labelledby="elicitacao-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">03 — Entidades</span>
+                    <h2 class="section-title" id="elicitacao-title">Entidades, Atributos e Relacionamentos</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Entidade</h3>
+                        <ul>
+                            <li>Elemento importante do negócio (aluno, produto, pedido).</li>
+                            <li><mark>Macete:</mark> entidade é substantivo e vira tabela.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Atributo</h3>
+                        <ul>
+                            <li>Característica da entidade (matrícula, nome, CPF).</li>
+                            <li><mark>Macete:</mark> atributo vira coluna.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Relacionamento</h3>
+                        <ul>
+                            <li>Ligação entre entidades ("aluno cursa disciplina").</li>
+                            <li><mark>Macete:</mark> relacionamento costuma ser verbo.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Cardinalidade</h3>
+                        <ul>
+                            <li><mark>1:1:</mark> uma ocorrência se relaciona com uma.</li>
+                            <li><mark>1:N:</mark> uma ocorrência se relaciona com várias.</li>
+                            <li><mark>N:N:</mark> várias se relacionam com várias.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">N:N</h3>
+                        <ul>
+                            <li>Exige uma <mark>tabela intermediária</mark>.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <p><mark>Pegadinha:</mark> entidades viram tabelas; atributos viram colunas; relacionamentos N:N viram tabela intermediária.</p>
+                    </div><br>
+                    </div>
+            </div>
+        </section>
+
+        <!-- ============ CHAVES E CONSTRAINTS ============ -->
+        <section class="section contact" id="arsenal" aria-labelledby="tipos-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">04 — Integridade</span>
+                    <h2 class="section-title" id="tipos-title">Chaves e Constraints</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Chaves</h3>
+                        <ul>
+                            <li><mark>PRIMARY KEY:</mark> identifica cada registro. Uma por tabela.</li>
+                            <li><mark>FOREIGN KEY:</mark> conecta tabelas. Aponta sempre para uma PK.</li>
+                        </ul><br>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Constraints</h3>
+                        <ul>
+                            <li><mark>UNIQUE:</mark> impede valores duplicados. Pode haver várias.</li>
+                            <li><mark>NOT NULL:</mark> torna o preenchimento obrigatório.</li>
+                            <li><mark>DEFAULT:</mark> define um valor automático.</li>
+                        </ul><br>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Integridade referencial</h3>
+                        <ul>
+                            <li>Não é possível cadastrar um registro apontando para outro inexistente.</li>
+                            <li>Ex.: funcionário só existe se a pessoa já estiver cadastrada.</li>
+                        </ul><br>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Por que no banco?</h3>
+                        <ul>
+                            <li>Validar só na aplicação é perigoso: outro sistema acessando o banco ignora a regra.</li>
+                            <li><mark>Constraints</mark> são a última linha de defesa dos dados.</li>
+                        </ul><br>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <p><mark>Macete:</mark> PK identifica · FK conecta · UNIQUE não repete · NOT NULL é obrigatório · DEFAULT preenche sozinho.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ NORMALIZAÇÃO ============ -->
+        <section class="section contact" id="logbook" aria-labelledby="regras-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">05 — Normalização</span>
+                    <h2 class="section-title" id="regras-title">Normalização de Tabelas</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Dependência funcional</h3>
+                        <p>X → Y: conhecendo X, descobrimos Y. Ex.: CPF → nome.</p>
+                        <ul>
+                            <li><mark>Determinante:</mark> o lado esquerdo (X).</li>
+                            <li><mark>Dependente:</mark> o lado direito (Y).</li>
+                            <li><mark>Objetivo:</mark> eliminar redundância e anomalias.</li>
+                        </ul>
+                        <p><mark>Anomalias:</mark> inserção, atualização e exclusão. Normalizar evita isso.</p><br>
+                    </div> 
+                                    </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">1FN e 2FN</h3>
+                        <p>Primeiro, deixe a tabela atômica. Depois, elimine dependências parciais.</p>
+                        <ul>
+                            <li><mark>1FN:</mark> valores atômicos, sem grupos repetidos.</li>
+                            <li><mark>2FN:</mark> já está em 1FN e todo atributo não chave depende da chave inteira.</li>
+                            <li>A 2FN só importa quando a chave é composta.</li>
+                        </ul> <br>
+                    </div>
+                                    </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">3FN e FNBC</h3>
+                        <ul>
+                            <li><mark>3FN:</mark> sem dependência transitiva (não chave → não chave).</li>
+                            <li><mark>FNBC:</mark> todo determinante é chave candidata.</li>
+                        </ul> <br>
+                        
+                    </div>
+                                    </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="3">
+                        <h3 class="mini-title">Ordem das formas</h3>
+                        <ul>
+                            <li><mark>1FN</mark> → <mark>2FN</mark> → <mark>3FN</mark> → <mark>FNBC</mark></li>
+                            <li>Cada etapa só vale depois da anterior.</li>
+                            <li>Normalizar demais pode exigir mais junções (JOIN).</li>
+                        </ul> <br>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Exemplo: pedido</h3>
+                        <ul>
+                            <li><mark>Ruim (1FN):</mark> Pedido(id, cliente, produtos = "caneta, lápis").</li>
+                            <li><mark>Corrigido:</mark> ItemPedido(pedido_id, produto), uma linha por produto.</li>
+                            <li><mark>2FN:</mark> preço depende só do produto → mover para Produto.</li>
+                            <li><mark>3FN:</mark> Aluno(id, cep, cidade), cidade depende de cep, não da chave.</li>
+                        </ul>
+                    </div>
+                    </div> <br>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <p><em>Macete:</em> 1FN atômico · 2FN chave inteira · 3FN sem transitiva · FNBC determinante é chave.</p>
+                    </div>
+                    <br>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SQL E ÁLGEBRA RELACIONAL ============ -->
+        <section class="section contact" id="acervo" aria-labelledby="processos-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">06 — SQL & Álgebra</span>
+                    <h2 class="section-title" id="processos-title">SQL e Álgebra Relacional</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Álgebra relacional</h3>
+                        <p>Linguagem teórica que descreve consultas sobre tabelas (relações).</p>
+                        <ul>
+                            <li><mark>σ Seleção:</mark> escolhe linhas (WHERE).</li>
+                            <li><mark>π Projeção:</mark> escolhe colunas (SELECT colunas).</li>
+                            <li><mark>⋈ Junção:</mark> combina tabelas pela chave (JOIN).</li>
+                            <li><mark>∪ ∩ −:</mark> união, interseção e diferença; exigem mesmas colunas.</li>
+                            <li><mark>× Produto cartesiano:</mark> todas as combinações de linhas.</li>
+                        </ul> <br>
+                    </div>
+                    </div>
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">SQL: comandos principais</h3>
+                        <ul>
+                            <li><mark>SELECT:</mark> consulta dados.</li>
+                            <li><mark>INSERT / UPDATE / DELETE:</mark> manipulam dados (DML).</li>
+                            <li><mark>CREATE / ALTER / DROP:</mark> definem a estrutura (DDL).</li>
+                        </ul> <br>
+                        <p><mark>Macete:</mark> SELECT lê · INSERT cria · UPDATE altera · DELETE remove.</p>
+                    <br></div>
+                    </div>
+                <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">SELECT com JOIN</h3>
+                        <p>Consulta que combina duas tabelas:</p>
+                        <pre><code>SELECT a.nome, c.titulo
+FROM aluno a
+JOIN matricula m ON m.aluno_id = a.id
+JOIN curso c ON c.id = m.curso_id
+WHERE c.ativo = TRUE;</code></pre>
+                        <p><mark>Pegadinha:</mark> WHERE filtra linhas antes do agrupamento; HAVING filtra grupos depois.</p>
+                     <br></div>
+                </div>
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Agregações</h3>
+                        <ul>
+                            <li><mark>COUNT, SUM, AVG, MIN, MAX:</mark> resumem um conjunto de linhas.</li>
+                            <li><mark>GROUP BY:</mark> agrupa linhas para aplicar agregações.</li>
+                            <li><mark>ORDER BY:</mark> ordena o resultado.</li>
+                        </ul> <br>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Exemplo com agregação</h3>
+                        <pre><code>SELECT curso_id, COUNT(*) AS total
+FROM matricula
+GROUP BY curso_id
+HAVING COUNT(*) &gt; 10;</code></pre>
+                    </div>
+                    </div>
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Ordem lógica do SELECT</h3>
+                        <p>A consulta é lida nesta ordem, e não na ordem em que foi escrita:</p>
+                        <p><code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</code></p>
+                        <p><mark>Macete:</mark> o SELECT é avaliado quase por último.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ RESUMO PARA REVISÃO ============ -->
+        <section class="section contact" id="conexao" aria-labelledby="resumo-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">07 — Revisão rápida</span>
+                    <h2 class="section-title" id="resumo-title">Resumo para revisão</h2>
+                </header>
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Se fala em...</h3>
+                        <ul>
+                            <li>"Guardar dados organizados": banco de dados.</li>
+                            <li>"Software que gerencia o banco": SGBD.</li>
+                            <li>"Identificador único do registro": PK.</li>
+                            <li>"Ligação entre tabelas": FK.</li>
+                            <li>"Modelo sem detalhe técnico": conceitual.</li>
+                            <li>"Tabelas e colunas, sem SGBD": lógico.</li>
+                            <li>"Tipos e índices reais": físico.</li>
+                            <li>"Eliminar redundância": normalização.</li>
+                            <li>"Relacionamento N:N": tabela associativa.</li>
+                            <li>"Filtrar linhas": WHERE ou σ.</li>
+                            <li>"Escolher colunas": SELECT colunas ou π.</li>
+                            <li>"Combinar tabelas": JOIN ou ⋈.</li>
+                            <li>"Somar, contar, média": agregações.</li>
+                            <li>"Regra da coluna": NOT NULL, UNIQUE, DEFAULT, CHECK.</li>
+                        </ul> <br>
+                    </div>
+                     </div>
+                     <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Frases-chave</h3>
+                        <ul>
+                            <li>Banco de dados guarda dados; o SGBD gerencia, protege e controla o acesso.</li>
+                            <li>Dado é bruto; informação tem significado; conhecimento orienta decisões.</li>
+                            <li>Modelagem: conceitual → lógico → físico.</li>
+                            <li>PK identifica; FK conecta; constraints protegem os dados.</li>
+                            <li>Integridade referencial: não existe FK apontando para registro inexistente.</li>
+                            <li>1FN atômico; 2FN depende da chave inteira; 3FN sem transitiva; FNBC determinante é chave.</li>
+                            <li>Álgebra: σ seleciona linhas; π escolhe colunas; ⋈ junta tabelas.</li>
+                            <li>SQL: a ordem lógica começa no FROM e termina no ORDER BY.</li>
+                            <li>Relacionamento N:N sempre vira tabela associativa.</li>
+                        </ul> <br>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a class="back-to-top" href="#topo3" aria-label="Voltar ao topo" title="Voltar ao topo"><span class="arrow" aria-hidden="true">»</span></a>
+        </div>
+        <div class="container footer-inner footer-split">
+            <p class="footer-copy">Banco de Dados e Modelagem Relacional</p>
+        </div>
+    </footer>
+
 
     <script src="script.js" defer></script>
 </body>
