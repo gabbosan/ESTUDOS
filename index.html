@@ -536,6 +536,493 @@
             <p class="footer-copy">Engenharia de Requisitos e Modelagem de Negócios</p>
         </div>
     </footer>
+	
+	
+	<main id="conteudo">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <p class="hero-eyebrow reveal">Lógica Matemática — Resumo de estudo</p>
+                <h1 class="hero-title" id="hero-title">
+                    <span class="line reveal">RACIOCÍNIO</span>
+                    <span class="line outline reveal" data-delay="1">LÓGICO</span>
+                    <span class="line reveal" data-delay="2">&amp; <em>PROPOSICIONAL</em></span>
+                    <span class="line gradient reveal" data-delay="3">MATEMÁTICO</span>
+                </h1>
+                <div class="hero-foot">
+                    <p class="hero-desc reveal" data-delay="4">
+                        Conceitos essenciais para revisão: <mark>proposições</mark>, <mark>conectivos</mark>, <mark>tabelas-verdade</mark>, <mark>equivalência</mark>, <mark>inferência</mark> e <mark>indução</mark>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MARQUEE ============ -->
+        <!-- ============ PROPOSIÇÕES E ARGUMENTOS ============ -->
+        <section class="section contact" id="manifesto" aria-labelledby="sistemas-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">01 — Fundamentos</span>
+                    <h2 class="section-title" id="sistemas-title">Proposições e Argumentos</h2>
+                </header>
+                <p class="statement reveal">
+                    <mark>Proposição</mark> é uma oração declarativa à qual se atribui apenas um valor: verdadeiro (V) ou falso (F).
+                    Em um argumento, as <mark>premissas</mark> levam a uma <mark>conclusão</mark>.
+                <br></p>
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Proposição simples e composta</h3>
+                        <ul>
+                            <li><mark>Simples:</mark> não contém outra proposição (ex.: "Paulo é médico").</li>
+                            <li><mark>Composta:</mark> proposições simples unidas por conectivos (e, ou, se…então…).</li>
+                            <li><mark>Valor lógico:</mark> na informática, V = 1 e F = 0.</li>
+                        </ul><br>
+                    </div>
+                </div>
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Premissa, conclusão e inferência</h3>
+                        <ul>
+                            <li><mark>Premissa:</mark> afirmação dada como ponto de partida.</li>
+                            <li><mark>Conclusão:</mark> o que se deduz das premissas.</li>
+                        </ul><br>
+                        
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Validade e verdade</h3>
+                        <ul>
+                            <li><mark>Validade:</mark> a conclusão decorre das premissas, independentemente do conteúdo.</li>
+                            <li><mark>Verdade:</mark> refere-se ao conteúdo de cada proposição.</li>
+                            <li>Um argumento válido pode ter conclusão falsa se uma premissa for falsa.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Princípios básicos</h3>
+                        <p class="statement reveal"><mark>Terceiro excluído:</mark> toda proposição é V ou F. <br><mark>Não contradição:</mark> nenhuma proposição é V e F ao mesmo tempo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONECTIVOS E TABELAS-VERDADE ============ -->
+        <section class="section contact" id="cosmos" aria-labelledby="requisitos-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">02 — Conectivos</span>
+                    <h2 class="section-title" id="requisitos-title">Conectivos e Tabelas-Verdade</h2>
+                </header>
+                <p class="statement reveal">
+                    Os conectivos formam proposições compostas. A <mark>tabela-verdade</mark> mostra o valor lógico em todos os casos possíveis.
+                </p>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Negação, conjunção e disjunção</h3>
+                        <p>~p é V quando p é F. p ∧ q é V só se ambas forem V. p ∨ q é F só se ambas forem F.</p>
+                  <br>  </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Condicional (p → q)</h3>
+                        <p>Falsa somente quando p é V e q é F. Em p → q, p é a hipótese e q é a conclusão.</p>
+                   <br> </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="3">
+                        <h3 class="mini-title">Bicondicional (p ↔ q)</h3>
+                        <p>Verdadeira quando p e q têm o mesmo valor lógico.</p>
+                  <br>  </div>
+                    </div>
+                    <div class="about-grid">
+                
+                    <div class="reveal" data-delay="4">
+                        <h3 class="mini-title">Tabela-verdade</h3>
+                        <p>Uma proposição com n proposições simples tem 2ⁿ linhas.</p>
+                    <br></div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="5">
+                        <h3 class="mini-title">Tautologia, contradição e contingência</h3>
+                        <p>Tautologia é sempre V; contradição é sempre F; contingência pode ser V ou F.</p>
+                  <br>  </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="6">
+                        <p><mark>Macete:</mark> p → q só é falsa no caso V → F.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ EQUIVALÊNCIA E IMPLICAÇÃO ============ -->
+        <section class="section contact" id="upload" aria-labelledby="elicitacao-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">03 — Equivalência</span>
+                    <h2 class="section-title" id="elicitacao-title">Equivalência e Implicação Lógica</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Equivalência (p ≡ q)</h3>
+                        <ul>
+                            <li>p ≡ q quando têm a mesma tabela-verdade.</li>
+                            <li>Verifica-se se p ↔ q é tautologia. Também escrita como p ⇔ q.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Implicação (p ⇒ q)</h3>
+                        <ul>
+                            <li>p ⇒ q quando a condicional p → q é tautologia.</li>
+                            <li>A informação de q está contida em p.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Equivalências úteis</h3>
+                        <ul>
+                            <li><mark>Dupla negação:</mark> ~(~p) ≡ p.</li>
+                            <li><mark>De Morgan:</mark> ~(p ∧ q) ≡ ~p ∨ ~q.</li>
+                            <li><mark>Condicional:</mark> p → q ≡ ~p ∨ q.</li>
+                        </ul><br>
+                    </div>
+              </div>
+                    <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Contrapositiva e recíproca</h3>
+                        <ul>
+                            <li><mark>Contrapositiva:</mark> p → q ≡ ~q → ~p.</li>
+                            <li><mark>Recíproca:</mark> q → p não é equivalente a p → q.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Expressões de p → q</h3>
+                        <ul>
+                            <li>"se p, então q"; "p é suficiente para q"; "q sempre que p".</li>
+                            <li>"q é necessário para p"; "q a menos que ~p".</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Exemplo de equivalência</h3>
+                        <ul>
+                            <li>"Se Ana estudou, então foi aprovada" ≡ "Ana não estudou ou foi aprovada".</li>
+                            <li>Use a contrapositiva para achar a alternativa equivalente.</li>
+                        </ul><br>
+                    </div>
+          </div>
+                    <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Negação de conjunção</h3>
+                        <ul>
+                            <li>~(p ∧ q) ≡ ~p ∨ ~q.</li>
+                            <li>"Não é barato e é renovável" ≡ "Não é barato ou não é renovável".</li>
+                        </ul><br>
+                    </div>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <p><mark>Pegadinha:</mark> p → q não é equivalente a q → p (a recíproca).</p>
+                    </div><br>
+                    </div>
+                    <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Atenção</h3>
+                        <p>Equivalência se verifica pela tabela-verdade: as colunas finais devem ser iguais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ REGRAS DE INFERÊNCIA E QUANTIFICADORES ============ -->
+        <section class="section contact" id="arsenal" aria-labelledby="tipos-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">04 — Inferência</span>
+                    <h2 class="section-title" id="tipos-title">Regras de Inferência e Quantificadores</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Modus ponens e modus tollens</h3>
+                        <p>MP: p → q, p ⊢ q. MT: p → q, ~q ⊢ ~p.</p>
+                    </div>
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Silogismos</h3>
+                        <p>Hipotético: p → q, q → r ⊢ p → r. Disjuntivo: p ∨ q, ~p ⊢ q.</p>
+                    </div>
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Adição e simplificação</h3>
+                        <p>Adição: p ⊢ p ∨ q. Simplificação: p ∧ q ⊢ p.</p>
+                    </div>
+                
+                <p class="reveal"><mark>Macete:</mark> conjunção: p, q ⊢ p ∧ q · resolução: p ∨ q, ~p ∨ r ⊢ q ∨ r.</p>
+<br>
+       </div>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Quantificadores</h3>
+                        <ul>
+                            <li><mark>∀ (para todo):</mark> P(x) vale para todo x do domínio.</li>
+                            <li><mark>∃ (existe):</mark> há pelo menos um x com P(x).</li>
+                        </ul><br>
+                    </div>
+                     </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Falácias</h3>
+                        <ul>
+                            <li>Falácia: argumento que parece válido, mas não é.</li>
+                            <li>Afirmar o consequente: p → q, q ⊢ p (inválido).</li>
+                            <li>Negar o antecedente: p → q, ~p ⊢ ~q (inválido).</li>
+                        </ul><br>
+                    </div>
+                     </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Como verificar um argumento</h3>
+                        <ul>
+                            <li>1. Identifique premissas e conclusão.</li>
+                            <li>2. Verifique a forma do argumento (regra de inferência ou tabela-verdade).</li>
+                            <li>3. Avalie a validade pela forma, não pelo conteúdo.</li>
+                        </ul><br>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Diagramas de Venn</h3>
+                        <ul>
+                            <li>Representam conjuntos e suas interseções.</li>
+                            <li>Úteis em problemas de contagem.</li>
+                            <li>Complementam as tabelas-verdade.</li>
+                        </ul><br>
+                    </div>
+                    </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Atenção</h3>
+                        <ul>
+                            <li>Modus tollens nega o consequente, não o antecedente.</li>
+                            <li>Negar o antecedente não é conclusão válida.</li>
+                        </ul><br>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MÉTODOS DE DEMONSTRAÇÃO ============ -->
+        <section class="section contact" id="logbook" aria-labelledby="regras-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">05 — Demonstração</span>
+                    <h2 class="section-title" id="regras-title">Métodos de Demonstração</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Direta e contraposição</h3>
+                        <p>Direta: parte da hipótese e chega à tese. Contraposição: prova ~q → ~p no lugar de p → q.</p>
+                        <ul>
+                            <li><mark>Contradição:</mark> supõe a negação da tese e chega a um absurdo.</li>
+                            <li><mark>Casos:</mark> divide o problema em partes e prova cada uma.</li>
+                            <li><mark>Contraexemplo:</mark> um único caso em que a afirmação falha a refuta.</li>
+                            <li><mark>Indução:</mark> prova P(n) para todo n (seção 06).</li>
+                        </ul>
+                        <p><mark>Conjetura:</mark> afirmação ainda não provada (ex.: conjetura de Goldbach).</p><br>
+                    </div> 
+                                    </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Definições e teoremas</h3>
+                        <p>Teorema é uma proposição provada; lema é resultado auxiliar; corolário é consequência direta.</p>
+                        <ul>
+                            <li><mark>Definição:</mark> descreve com precisão um termo.</li>
+                            <li><mark>Axioma:</mark> proposição aceita sem prova.</li>
+                            <li><mark>Teorema:</mark> demonstrado a partir de axiomas e definições.</li>
+                            <li><mark>Corolário:</mark> teorema derivado de outro.</li>
+                        </ul> <br>
+                    </div>
+                                    </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Procedimento</h3>
+                        
+                        <ul>
+                            <li><mark>1.</mark> Identifique a hipótese e a tese.</li>
+                            <li><mark>2.</mark> Escolha o método adequado.</li>
+                            <li><mark>3.</mark> Escreva a demonstração passo a passo.</li>
+                        </ul> <br>
+                        
+                    </div>
+                                    </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="3">
+                        <h3 class="mini-title">Exemplo: soma de consecutivos</h3>
+                        <ul>
+                            <li>Prove que a soma de três inteiros consecutivos é divisível por 3.</li>
+                            <li>Sejam n, n + 1 e n + 2: a soma é 3n + 3 = 3(n + 1).</li>
+                            <li>Logo, é divisível por 3.</li>
+                        </ul> <br>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Exemplo: prova por casos</h3>
+                        <ul>
+                            <li>Prove que |x| ≥ 0 para todo x real.</li>
+                            <li>Caso x ≥ 0: |x| = x ≥ 0.</li>
+                            <li>Caso x &lt; 0: |x| = −x &gt; 0.</li>
+                            <li>Logo, |x| ≥ 0 nos dois casos.</li>
+                        </ul>
+                    </div>
+                    </div> <br>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <p><em>Atenção:</em> contraexemplo refuta uma afirmação universal; ele não a prova.</p>
+                    </div>
+                    <br>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ INDUÇÃO MATEMÁTICA ============ -->
+        <section class="section contact" id="acervo" aria-labelledby="processos-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">06 — Indução</span>
+                    <h2 class="section-title" id="processos-title">Indução Matemática</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Princípio da indução</h3>
+                        <p>Para provar que P(n) vale para todo n ≥ n₀, basta provar:</p>
+                        <ul>
+                            <li><mark>Passo base:</mark> P(n₀) é verdadeira.</li>
+                            <li><mark>Passo de indução:</mark> para todo k ≥ n₀, se P(k) é verdadeira então P(k + 1) também é.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Hipótese indutiva</h3>
+                        <p>Ao provar P(k + 1), assume-se P(k) como verdadeira (hipótese indutiva) e usa-se essa suposição.</p>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="2">
+                        <h3 class="mini-title">Analogias</h3>
+                        <ul>
+                            <li><mark>Escada:</mark> se o primeiro degrau está firme e cada degrau leva ao próximo, todos são alcançados.</li>
+                            <li><mark>Dominós:</mark> se o primeiro cai e cada peça derruba a seguinte, todas caem.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Exemplo: 1 + 2 + … + n = n(n + 1)/2</h3>
+                        <ul>
+                            <li><mark>Base (n = 1):</mark> 1 = 1·2/2 = 1. Verdadeiro.</li>
+                            <li><mark>Hipótese:</mark> 1 + … + k = k(k + 1)/2.</li>
+                            <li><mark>Passo:</mark> 1 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Erros comuns</h3>
+                        <ul>
+                            <li>Esquecer o passo base.</li>
+                            <li>Usar P(k + 1) como hipótese no lugar de P(k).</li>
+                        </ul>
+                        <p><mark>Macete:</mark> base prova o início; passo garante a sequência.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ RESUMO PARA REVISÃO ============ -->
+        <section class="section contact" id="conexao" aria-labelledby="resumo-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-label">07 — Revisão rápida</span>
+                    <h2 class="section-title" id="resumo-title">Resumo para revisão</h2>
+                </header>
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h3 class="mini-title">Se fala em...</h3>
+                        <ul>
+                            <li>"Proposição sem conectivo": simples.</li>
+                            <li>"E" / "ou" / "se ... então": ∧, ∨, →.</li>
+                            <li>"Se e somente se": ↔ (bicondicional).</li>
+                            <li>"Não é verdade que": negação (~).</li>
+                            <li>"Para todo": quantificador universal (∀).</li>
+                            <li>"Existe pelo menos um": quantificador existencial (∃).</li>
+                            <li>"Tabela com todas as combinações": tabela-verdade.</li>
+                            <li>"Sempre verdadeira": tautologia.</li>
+                            <li>"Sempre falsa": contradição.</li>
+                            <li>"Contraposição": ~q → ~p.</li>
+                            <li>"Um caso que refuta": contraexemplo.</li>
+                            <li>"Provar para todo n natural": indução.</li>
+                        </ul> <br>
+                    </div>
+                </div>
+                <div class="about-grid">
+                    <div class="reveal" data-delay="1">
+                        <h3 class="mini-title">Frases-chave</h3>
+                        <ul>
+                            <li>Proposição é uma sentença que é verdadeira ou falsa, mas não as duas.</li>
+                            <li>Uma tautologia é verdadeira em todas as linhas da tabela-verdade.</li>
+                            <li>p → q é equivalente a ~p ∨ q e a ~q → ~p.</li>
+                            <li>Argumento válido: se as premissas são verdadeiras, a conclusão também é.</li>
+                            <li>Modus ponens: p → q, p ⊢ q.</li>
+                            <li>Negar o antecedente e afirmar o consequente são falácias.</li>
+                            <li>Indução: passo base + passo de indução.</li>
+                            <li>Um contraexemplo refuta; não prova.</li>
+                        </ul> <br>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a class="back-to-top" href="#topo" aria-label="Voltar ao topo" title="Voltar ao topo"><span class="arrow" aria-hidden="true">»</span></a>
+        </div>
+        <div class="container footer-inner footer-split">
+            <p class="footer-copy">Raciocínio Lógico — Resumo de estudo</p>
+        </div>
+    </footer>
+	
+	
 
     <script src="script.js" defer></script>
 </body>
