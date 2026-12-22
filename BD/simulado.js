@@ -56,7 +56,6 @@
     {
       grupo: 'QUIZ',
       titulo: 'Quest 3 — Álgebra relacional (V/F)',
-      destaque: true,
       enunciado: 'Considere a seguinte consulta SQL válida para determinado banco de dados relacional:',
       codigo: [
         '1. select p.nome, p.rg, p.cpf, p.data_nascimento',
@@ -94,7 +93,6 @@
     {
       grupo: 'QUIZ',
       titulo: 'Quest 4 — Diagrama ER (condomínio)',
-      rosa: true,
       enunciado: 'Analise o diagrama Entidade Relacionamento abaixo.',
       figura: { src: IMG + 'Captura%20de%20tela%202026-12-13%20222256.png', alt: 'Diagrama ER: Condomínio (Endereço) 1 — Possui / Pertence — N Apartamento (Telefone)' },
       pergunta: 'Com base nesse diagrama, pode-se afirmar que',
@@ -343,7 +341,7 @@
   };
 
   const renderQuestao = (q, indice) => {
-    const card = el('article', { class: ['q-card', q.destaque && 'destaque', q.rosa && 'rosa'].filter(Boolean).join(' '), 'data-grupo': q.grupo });
+    const card = el('article', { class: 'q-card', 'data-grupo': q.grupo });
     card.appendChild(el('p', { class: 'q-grupo' }, q.grupo));
     card.appendChild(el('h2', { class: 'q-titulo' }, q.titulo));
 
