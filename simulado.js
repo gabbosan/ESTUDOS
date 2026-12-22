@@ -360,7 +360,9 @@
         linha.forEach((c) => tr.appendChild(el(i === 0 ? 'th' : 'td', {}, c)));
         tabela.appendChild(tr);
       });
-      card.appendChild(tabela);
+      const wrap = el('div', { class: 'q-tabela-wrap' });
+      wrap.appendChild(tabela);
+      card.appendChild(wrap);
     }
     if (q.afirmacoes) {
       const ul = el('ul', { class: 'q-afirmacoes' });
