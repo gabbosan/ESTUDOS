@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado de Banco de Dados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .q-wrap { max-width: 860px; margin: 0 auto; padding: clamp(6rem, 12vw, 8rem) 1.25rem 4rem; }
+        .q-head h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); margin: 0 0 .5rem; }
+        .q-head p { color: var(--muted); margin: 0; }
+        .q-placar { position: sticky; top: 1rem; z-index: 5; display: flex; gap: 1rem; align-items: center;
+            justify-content: space-between; margin: 1.5rem 0 2rem; padding: .75rem 1rem;
+            background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); }
+        .q-reiniciar { background: transparent; color: var(--green); border: 1px solid var(--green);
+            border-radius: 99px; padding: .4rem 1rem; cursor: pointer; font: inherit; }
+        .q-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 1.5rem; margin-bottom: 1.5rem; }
+        .q-grupo { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); margin: 0 0 .25rem; }
+        .q-titulo { font-family: var(--font-display); font-size: 1.8rem; color: var(--green); margin: 0 0 .75rem; }
+        .q-enunciado, .q-pergunta { margin: .5rem 0; line-height: 1.5; font-size: 1.15rem; color: #b3b3b3; }
+        .destaque .q-titulo { color: var(--magenta); }
+        .destaque .q-enunciado, .destaque .q-pergunta { color: var(--green); }
+        .rosa .q-titulo { color: var(--magenta); }
+        .rosa .q-enunciado, .rosa .q-pergunta { color: var(--green); }
+        .q-codigo { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 1rem;
+            overflow-x: auto; color: var(--green); font-size: .95rem; }
+        .q-afirmacoes { padding-left: 1.2rem; line-height: 1.6; }
+        .q-figura { margin: .75rem 0; }
+        .q-figura summary { cursor: pointer; color: var(--cyan); }
+        .q-figura img { display: block; max-width: 100%; margin-top: .75rem; border-radius: 12px; border: 1px solid var(--line); }
+        .q-tabela { border-collapse: collapse; margin: .75rem 0; width: 100%; }
+        .q-tabela th, .q-tabela td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; }
+        .q-tabela th { color: var(--green); }
+        .q-opcoes { display: grid; gap: .5rem; margin-top: 1rem; }
+        .q-opcao { display: flex; gap: .75rem; align-items: flex-start; text-align: left; width: 100%;
+            background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+            padding: .75rem 1rem; cursor: pointer; font: inherit; }
+        .q-opcao:not(:disabled):hover { border-color: var(--green); }
+        .q-opcao:disabled { cursor: default; }
+        .q-letra { font-weight: 700; color: var(--green); min-width: 2.2rem; }
+        .q-opcao.certa { border-color: var(--green); background: rgba(132, 255, 0, 0.12); }
+        .q-opcao.errada { border-color: var(--magenta); background: rgba(255, 0, 234, 0.12); }
+        .q-feedback { margin-top: 1rem; padding: 1rem; border-radius: 12px; line-height: 1.5; }
+        .q-feedback[hidden] { display: none; }
+        .q-feedback.ok { background: rgba(132, 255, 0, 0.1); border: 1px solid var(--green); }
+        .q-feedback.nok { background: rgba(255, 0, 234, 0.1); border: 1px solid var(--magenta); }
+        .q-feedback p { margin: .4rem 0 0; }
+        .q-secao { font-family: var(--font-display); font-size: 1.5rem; margin: 2.5rem 0 1rem; color: var(--green); }
+    </style>
+</head>
+<body>
+    <main class="q-wrap">
+        <header class="q-head">
+            <h1>Simulado de Banco de Dados</h1>
+            <p>Quiz. Clique em uma alternativa para ver se acertou e por quê.</p>
+        </header>
+
+        <div class="q-placar" role="status">
+            <span id="placar"></span>
+            <button type="button" class="q-reiniciar" id="reiniciar">Reiniciar</button>
+        </div>
+
+        <section id="questoes" aria-label="QUIZ"></section>
+    </main>
+
+    <script src="simulado.js"></script>
+</body>
+</html>

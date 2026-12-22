@@ -1,0 +1,206 @@
+SIMULADO DE REVISÃO - BANCO DE DADOS
+QUESTÕES DA PROVA + EXERCÍCIOS SEMELHANTES
+
+ATENÇÃO: Aqui estão as questões da prova que ficaram legíveis na conversa. Como várias mensagens adicionais tinham somente números ou “+5”, não tenho o texto dessas outras questões e não vou fingir que tenho as 40. Questões que dependem de figuras aparecem com descrição do contexto e indicação de adaptação. O gabarito fica ao final.
+
+===================================
+PARTE 1 - QUESTÕES DA PROVA ENVIADAS
+===================================
+
+1) A linguagem de definição de dados (DDL) dos bancos de dados relacionais compreende os seguintes comandos:
+A) INSERT, UPDATE, DELETE
+B) CREATE, ALTER e DROP
+C) CREATE, ALTER e DROP e GRANT
+D) INSERT, UPDATE, DELETE, SELECT
+E) INSERT, ALTER, UPDATE e DROP
+
+2) Dadas as afirmações seguintes.
+I. O desenvolvimento de um sistema de banco de dados, a partir das planilhas do departamento de vendas, é caracterizado como um projeto utilizando dados existentes
+II. No modelo relacional, as relações são criadas usando chaves estrangeiras.
+III. Uma entidade fraca não pode existir no banco de dados a menos que outro tipo de entidade também exista.
+IV. O processo de normalização trata propriedades indesejáveis, tais como: a repetição de informações e a incapacidade de representar certas informações.
+V. A linguagem SQL opera principalmente no nível de modelo lógico dos dados.
+Verifica-se que estão corretas:
+A) III, IV e V, apenas.
+B) I, III, IV e V, apenas.
+C) II, IV e V, apenas.
+D) I e III, apenas.
+E) I, II, III, IV e V.
+
+3) A sequência correta é [referente à questão 4]:
+A) F-V-V-V
+B) V-F-V-V
+C) F-F-V-F
+D) F-F-F-F
+E) V-V-F-F
+
+4) Considere a seguinte consulta SQL válida para determinado banco de dados relacional:
+1. select p.nome, p.rg, p.cpf, p.data_nascimento
+2. from pessoas p, alunos a
+3. where p.ativo = true
+4. order by p.nome
+Com base na consulta e aplicando os conceitos da álgebra relacional, assinale V (verdadeiro) ou F (falso) em cada afirmativa.
+( ) A linha 1 indica a operação de projeção a ser realizada sobre as relações envolvidas.
+( ) A linha 4 indica a operação de agrupamento.
+( ) A linha 2 indica a operação de produto cartesiano.
+( ) A linha 3 indica a operação de seleção.
+[Responda usando as alternativas da questão 3.]
+
+5) [Questão com tabela: contexto original]
+Nome | CPF | Idade | Naturalidade
+Alice Silva | 123.456.789-10 | 22 | Distrito Federal
+Bruno Oliveira | 123.654.789-10 | 57 | Rio de Janeiro
+Caio Nogueira | 123.456.789-01 | 43 | Amazonas
+A) A tabela representa uma relação de 3 grau
+B) A tabela em questão pode ser representada pelo seguinte esquema relacional:
+Pessoa(Nome:string,CPF:string,Idade:integer,Naturalidade:string).
+C) O Uso do nome como chave primária é uma boa prática.
+D) O terceiro atributo da segunda tupla possui valor 123.456.789-01
+E) CPF é uma chave primária por isso ele pode ser repetido.
+[O início do enunciado foi cortado na imagem.]
+
+6) Analise o diagrama Entidade Relacionamento abaixo.
+[Diagrama da imagem original: Condomínio (Endereço) 1 - Possui/Pertence - N Apartamento (Telefone), apartamento indicado com retângulo duplo e telefone com elipse dupla.]
+Com base nesse diagrama, pode-se afirmar que
+A) apartamento é uma entidade forte.
+B) o atributo endereço é derivado.
+C) um apartamento pertence, no máximo, um condomínio.
+D) vários condomínios possuem, no mínimo, um apartamento.
+E) o telefone é um atributo simples.
+
+7) Com base no esquema de entidade-relacionamento (ER) para o banco de dados de uma empresa, conforme apresentada a figura, assinale a alternativa correta.
+[Diagrama original não reproduzido no TXT.]
+A) Cada elemento da entidade PROJETO pode estar ligado a N elementos de FUNCIONARIO.
+B) A chave primária da entidade DEPARTAMENTO é Numero_funcionarios.
+C) Cada funcionário possui N supervisores.
+D) O atributo Localizacoes da entidade DEPARTAMENTO pode assumir mais de um valor ao mesmo tempo.
+E) A entidade FUNCIONARIO possui oito atributos.
+
+========================================
+PARTE 2 - TREINO SEMELHANTE (NÃO ORIGINAL)
+========================================
+
+8) Para armazenar o CPF 012.345.678-90 preservando o zero inicial, qual tipo é mais apropriado?
+A) INTEGER
+B) BOOLEAN
+C) VARCHAR
+D) FLOAT
+E) DECIMAL
+
+9) Uma chave estrangeira serve principalmente para:
+A) Ordenar nomes
+B) Relacionar registros de tabelas diferentes
+C) Contar linhas
+D) Armazenar somente datas
+E) Apagar tabelas
+
+10) O número 105 usado como identificador de aluno pode ser armazenado em INTEGER?
+A) Não, porque identificadores nunca usam INTEGER
+B) Sim, mesmo sem cálculos
+C) Só se tiver casas decimais
+D) Só se incluir hífen
+E) Não, porque todo ID é texto
+
+11) Em SQL, qual comando altera a estrutura de uma tabela existente?
+A) INSERT
+B) UPDATE
+C) ALTER
+D) SELECT
+E) DELETE
+
+12) Qual cláusula é usada para agrupar resultados?
+A) ORDER BY
+B) GROUP BY
+C) WHERE
+D) DROP
+E) INSERT
+
+13) Atributo que apresenta várias localizações para um mesmo departamento é:
+A) Simples
+B) Derivado
+C) Multivalorado
+D) Obrigatoriamente chave primária
+E) Numérico
+
+14) Uma entidade fraca normalmente:
+A) Independe de qualquer outra entidade
+B) Depende de uma entidade proprietária
+C) É sempre multivalorada
+D) Não possui atributos
+E) É um comando SQL
+
+15) A 1FN visa principalmente:
+A) Valores atômicos
+B) Retirar todas as tabelas
+C) Obrigar chaves estrangeiras em todas as colunas
+D) Eliminar todo atributo numérico
+E) Ordenar pela chave
+
+16) A 2FN elimina principalmente:
+A) Dependências parciais de chave composta
+B) Cláusulas ORDER BY
+C) Valores inteiros
+D) Tabelas de clientes
+E) Todas as chaves
+
+17) A 3FN combate principalmente:
+A) Dependências transitivas
+B) Uso de SELECT
+C) Dados atômicos
+D) Criação de tabelas
+E) Produto cartesiano
+
+18) A condição principal da FNBC é:
+A) Toda tabela ter um CPF
+B) Todo determinante ser uma superchave
+C) Todos os atributos serem INTEGER
+D) Todo pedido ter só um produto
+E) Toda consulta usar JOIN
+
+19) Em uma consulta SQL, a cláusula WHERE é associada à operação de:
+A) Projeção
+B) Ordenação
+C) Seleção
+D) Agrupamento
+E) Exclusão da tabela
+
+20) Quando uma consulta lista apenas nome e CPF de uma tabela com muitas colunas, isso corresponde à:
+A) Projeção
+B) União
+C) Normalização
+D) Exclusão
+E) Cardinalidade
+
+21) Uma associação em que um condomínio pode ter vários apartamentos e cada apartamento pertence a um condomínio é:
+A) N:N
+B) 1:N
+C) 1:1
+D) N:N obrigatória
+E) Nenhuma
+
+===========================
+GABARITO E EXPLICAÇÕES
+===========================
+1 B - CREATE, ALTER e DROP são DDL.
+2 E - Gabarito da prova. Observação técnica: a afirmação II usa “relações” de modo impreciso; chaves estrangeiras fazem referências/relacionamentos entre tabelas, não criam tabelas.
+3 B - Sequência V-F-V-V, conforme a questão 4.
+4 V-F-V-V - SELECT/projeção; ORDER BY/ordenação; FROM com vírgula/produto cartesiano; WHERE/seleção.
+5 B - Esquema relacional com Nome, CPF, Idade, Naturalidade.
+6 C - Cardinalidade 1:N no diagrama.
+7 D - Localizações é atributo multivalorado no diagrama.
+8 C - VARCHAR preserva zeros à esquerda.
+9 B - Chave estrangeira cria referência entre tabelas.
+10 B - INTEGER pode guardar identificadores inteiros.
+11 C - ALTER modifica a estrutura.
+12 B - GROUP BY agrupa; ORDER BY ordena.
+13 C - Multivalorado admite vários valores.
+14 B - Entidade fraca depende de proprietária.
+15 A - 1FN: atomicidade.
+16 A - 2FN: remove dependências parciais.
+17 A - 3FN: remove dependências transitivas.
+18 B - FNBC: determinante deve ser superchave.
+19 C - WHERE seleciona linhas.
+20 A - Escolha de colunas é projeção.
+21 B - Um para muitos (1:N).
+
+OBSERVAÇÃO FINAL: As questões 8 a 21 são novas questões de treino e NÃO são cópias da prova. Para uma réplica literal de todas as atividades, preciso das fotos ou textos respectivos; os números e “+5” isolados não mostram os enunciados.
