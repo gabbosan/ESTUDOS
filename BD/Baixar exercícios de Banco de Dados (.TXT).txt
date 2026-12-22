@@ -1,0 +1,123 @@
+REVISAO DE BANCO DE DADOS - QUESTOES ENVIADAS
+
+Observacao: este arquivo preserva a redacao que ficou legivel nas imagens e mensagens desta conversa. Algumas questoes dependem de figuras, tabelas ou trechos de enunciado que nao estao completamente disponiveis em texto. Nesses casos, a lacuna esta indicada; nao foram inventadas partes originais. As mensagens com apenas os numeros 1 a 21 nao continham os respectivos exercicios.
+
+QUESTAO 1 - ESQUEMA RELACIONAL
+[Trecho inicial do enunciado nao disponivel na imagem]
+Tabela apresentada:
+Nome | CPF | Idade | Naturalidade
+Alice Silva | 123.456.789-10 | 22 | Distrito Federal
+Bruno Oliveira | 123.654.789-10 | 57 | Rio de Janeiro
+Caio Nogueira | 123.456.789-01 | 43 | Amazonas
+
+Alternativas
+A) A tabela representa uma relacao de 3 grau
+B) A tabela em questao pode ser representada pelo seguinte esquema relacional:
+Pessoa(Nome:string,CPF:string,Idade:integer,Naturalidade:string).
+C) O Uso do nome como chave primaria e uma boa pratica.
+D) O terceiro atributo da segunda tupla possui valor 123.456.789-01
+E) CPF e uma chave primaria por isso ele pode ser repetido.
+Gabarito mostrado: B. Marcada pelo aluno: D.
+
+QUESTAO 2 - DIAGRAMA ENTIDADE RELACIONAMENTO
+Analise o diagrama Entidade Relacionamento abaixo.
+[Figura original: Condominio (Endereco) - Possui / Pertence - Apartamento (Telefone). Cardinalidade 1 do lado Condominio e N do lado Apartamento; Apartamento em retangulo duplo; Telefone em elipse dupla.]
+Com base nesse diagrama, pode-se afirmar que
+
+Alternativas
+A) apartamento e uma entidade forte.
+B) o atributo endereco e derivado.
+C) um apartamento pertence, no maximo, um condominio.
+D) varios condominios possuem, no minimo, um apartamento.
+E) o telefone e um atributo simples.
+Gabarito mostrado: C. Marcada pelo aluno: A.
+
+QUESTAO 3 - AFIRMACOES DE BANCO DE DADOS
+Dadas as afirmacoes seguintes.
+I. O desenvolvimento de um sistema de banco de dados, a partir das planilhas do departamento de vendas, e caracterizado como um projeto utilizando dados existentes
+II. No modelo relacional, as relacoes sao criadas usando chaves estrangeiras.
+III. Uma entidade fraca nao pode existir no banco de dados a menos que outro tipo de entidade tambem exista.
+IV. O processo de normalizacao trata propriedades indesejaveis, tais como: a repeticao de informacoes e a incapacidade de representar certas informacoes.
+V. A linguagem SQL opera principalmente no nivel de modelo logico dos dados.
+
+Verifica-se que estao corretas:
+A) III, IV e V, apenas.
+B) I, III, IV e V, apenas.
+C) II, IV e V, apenas.
+D) I e III, apenas.
+E) I, II, III, IV e V.
+Gabarito mostrado: E. Marcada pelo aluno: D.
+
+QUESTAO 4 - ESQUEMA ER DE EMPRESA
+Com base no esquema de entidade-relacionamento (ER) para o banco de dados de uma empresa, conforme apresentada a figura, assinale a alternativa correta.
+[Figura do esquema ER de empresa no material original; consultar a imagem enviada para interpretacao.]
+Alternativas
+A) Cada elemento da entidade PROJETO pode estar ligado a N elementos de FUNCIONARIO.
+B) A chave primaria da entidade DEPARTAMENTO e Numero_funcionarios.
+C) Cada funcionario possui N supervisores.
+D) O atributo Localizacoes da entidade DEPARTAMENTO pode assumir mais de um valor ao mesmo tempo.
+E) A entidade FUNCIONARIO possui oito atributos.
+Gabarito mostrado: D. Marcada pelo aluno: A.
+
+QUESTAO 5 - SEQUENCIA V/F
+[As quatro afirmacoes da questao nao aparecem na primeira imagem, mas foram enviadas na imagem seguinte como consulta SQL e afirmativas; veja QUESTAO 7.]
+A sequencia correta e
+A) F-V-V-V
+B) V-F-V-V
+C) F-F-V-F
+D) F-F-F-F
+E) V-V-F-F
+Gabarito mostrado: B. Marcada pelo aluno: D.
+
+QUESTAO 6 - DDL
+A linguagem de definicao de dados (DDL) dos bancos de dados relacionais compreende os seguintes comandos:
+A) INSERT, UPDATE, DELETE
+B) CREATE, ALTER e DROP
+C) CREATE, ALTER e DROP e GRANT
+D) INSERT, UPDATE, DELETE, SELECT
+E) INSERT, ALTER, UPDATE e DROP
+Gabarito mostrado: B. Marcada pelo aluno: D.
+
+QUESTAO 7 - CONSULTA SQL E ALGEBRA RELACIONAL
+Considere a seguinte consulta SQL valida para determinado banco de dados relacional:
+1. select p.nome, p.rg, p.cpf, p.data_nascimento
+2. from pessoas p, alunos a
+3. where p.ativo = true
+4. order by p.nome
+
+Com base na consulta e aplicando os conceitos da algebra relacional, assinale V (verdadeiro) ou F (falso) em cada afirmativa.
+( ) A linha 1 indica a operacao de projecao a ser realizada sobre as relacoes envolvidas.
+( ) A linha 4 indica a operacao de agrupamento.
+( ) A linha 2 indica a operacao de produto cartesiano.
+( ) A linha 3 indica a operacao de selecao.
+
+Alternativas e gabarito: ver QUESTAO 5 (B: V-F-V-V).
+
+QUESTAO 8 - NORMALIZACAO (PADRAO DE RESPOSTA ENVIADO)
+[O enunciado original e a tabela de dados nao foram enviados em texto. Trechos principais do padrao de resposta:]
+
+a) A tabela apresentada atende a Primeira Forma Normal (1FN), pois os atributos tem valores atomicos, ou seja, nao existem campos contendo varios valores em uma mesma celula.
+Considerando que um pedido pode ter diferentes produtos, a chave da relacao pode ser considerada composta de ID_Pedido + Produto.
+As principais dependencias funcionais sao:
+1. ID_Pedido -> Cliente, Endereco, Cidade, Estado, Motorista
+2. Produto -> Categoria, Preco_Unitario
+3. Cliente -> Endereco, Cidade, Estado
+4. Motorista -> CNH, Veiculo
+5. (ID_Pedido, Produto) -> Quantidade
+Portanto, embora a tabela esteja em 1FN, existem dependencias parciais e transitivas que precisam ser eliminadas.
+
+b) Na 2FN, devem ser eliminadas as dependencias parciais em relacao a chave composta. Na 3FN, sao eliminadas dependencias transitivas.
+Estrutura final apresentada:
+CLIENTE -> PEDIDO -> ITEM_PEDIDO -> PRODUTO
+MOTORISTA -> PEDIDO
+
+c) A FNBC (Forma Normal de Boyce-Codd) exige que todo atributo determinante seja uma superchave. Considerando as dependencias funcionais definidas para o problema, o modelo proposto pode ser considerado adequado a FNBC.
+
+d) Resumo:
+1FN: garante valores atomicos e elimina grupos repetitivos.
+2FN: elimina dependencias parciais da chave composta.
+3FN: elimina dependencias transitivas.
+FNBC: garante que todo determinante seja uma superchave.
+
+NOTA FINAL
+Este e o material disponivel em conteudo legivel nesta conversa. Para incluir literalmente as questoes numeradas de 1 a 21 que nao tiveram texto ou imagem anexados, sera necessario enviar seus enunciados e alternativas. Nenhum conteudo faltante foi inventado.
